@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+  <meta name="description" content="Trial kits of low-cost assistive technology for occupational therapists and their patients.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/config.js"></script>
+  <script src="assets/products.js"></script>
+  <script src="assets/icons.js"></script>
+  <script src="assets/app.js"></script>
+  <script src="assets/landing.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div id="live" class="sr-only" aria-live="polite"></div>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html">
+      <svg class="logo-mark" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="20" height="20" rx="3"/><path d="m8 13.5 3.5 3.5L18 9.5"/></svg>
+      <span data-brand></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#how" class="nav-text">How it works</a>
+      <a href="#pricing" class="nav-text">Pricing</a>
+      <a href="#faq" class="nav-text">FAQ</a>
+      <a href="kit.html" class="kit-link" data-kit-link>Kit <span class="kit-count" data-kit-count>0</span> <span class="kit-rent" data-kit-rent hidden></span></a>
+      <a href="catalog.html" class="btn btn-go"><span class="cta-long">Build a trial kit</span><span class="cta-short">Catalog</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 1. Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div>
+        <h1 id="hero-title">Let your patients try it before they buy it.</h1>
+        <p class="lede"><span data-brand></span> ships a custom kit of assistive devices to trial with your patients over three sessions. They buy what helps. You send back the rest.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-go btn-lg" href="catalog.html">Build a trial kit</a>
+          <a class="btn btn-line btn-lg" href="#how">See how it works</a>
+        </div>
+        <p class="hero-note">For occupational therapists working with older adults in <span data-cfg="serviceArea"></span>. Most items under $200.</p>
+      </div>
+      <figure class="slip" aria-labelledby="slip-caption" style="margin:0" data-ph="PLACEHOLDER">
+        <figcaption id="slip-caption" class="sr-only">An example OT recommendation list for a patient named Suzie.</figcaption>
+        <div class="slip-head">
+          <div><strong>Occupational Therapy</strong><span>Home equipment recommendations</span></div>
+          <span>Page 1 of 1</span>
+        </div>
+        <dl class="slip-meta">
+          <dt>Patient</dt><dd id="slip-patient"></dd>
+          <dt>Goal</dt><dd>Safer bathing, easier meals, getting up from the sofa</dd>
+        </dl>
+        <ol class="slip-list" id="slip-list"></ol>
+        <div class="slip-total"><span>Estimated total</span><span id="slip-total" class="num"></span></div>
+        <div class="slip-foot">
+          <span>Please purchase from your preferred retailer.<br>Most items are not covered by Medicare.</span>
+          <span class="slip-sign">OT signature</span>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 2. The list, played out -->
+  <section class="section section-alt" id="story" aria-labelledby="story-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="story-title">Same list, two outcomes</h2>
+        <p data-ph="PLACEHOLDER"><span data-story="patient"></span> has Parkinson's disease. After a good session she leaves with <span data-story="count"></span> recommended items totaling <span data-story="total"></span>. Her family orders a few. Only one really fits into her life, and the rest end up in a closet. Here's the same list with a trial.</p>
+      </div>
+      <div class="playout-grid" id="playout">
+        <div class="po-col without" aria-labelledby="po-without">
+          <h3 id="po-without">Without a trial</h3>
+          <ol class="po-steps" data-col="without"></ol>
+          <ul class="po-list" data-col="without" aria-label="Recommended items, without a trial"></ul>
+          <dl class="po-result" data-col="without"></dl>
+        </div>
+        <div class="po-col with" aria-labelledby="po-with">
+          <h3 id="po-with"><span>With a <span data-brand></span> trial</span> <span class="po-sessions" aria-hidden="true"><i></i><i></i><i></i></span></h3>
+          <ol class="po-steps" data-col="with"></ol>
+          <ul class="po-list" data-col="with" aria-label="Recommended items, with a trial"></ul>
+          <dl class="po-result" data-col="with"></dl>
+        </div>
+      </div>
+      <div class="po-controls">
+        <button class="btn btn-go" type="button" id="po-play">See what a trial changes</button>
+        <button class="btn btn-quiet" type="button" id="po-skip">Show the outcome</button>
+        <span class="small muted" data-ph="VERIFY">Mouth-contact items (like the weighted spoon) are trialed with an in-session demo unit and ship new if kept.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. How it works -->
+  <section class="section" id="how" aria-labelledby="how-title">
+    <div class="wrap how">
+      <div>
+        <h2 id="how-title">How it works</h2>
+        <ol class="steps">
+          <li><div><h3>Assess as usual</h3><p>You and your patient identify the hard parts of their day.</p></div></li>
+          <li><div><h3>Build a kit</h3><p>Pick items from the catalog, up to <span data-cfg="kit.maxItems" data-ph="PLACEHOLDER"></span>. Each item has a monthly rent, and the kit total updates as you add. We ship to your clinic or the patient's home.</p></div></li>
+          <li><div><h3>Trial over about <span data-cfg="kit.sessions"></span> sessions</h3><p>Your patient uses the items at home and with you. Together you decide what helps.</p></div></li>
+          <li><div><h3>Keep what works</h3><p>Your patient buys the items that earned a place in their routine. <span data-ph="PLACEHOLDER">The rent paid is credited toward anything they keep.</span></p></div></li>
+          <li><div><h3>Return the rest</h3><p>Send back what didn't work with the prepaid label. We inspect, clean and restock it for the next patient.</p></div></li>
+        </ol>
+      </div>
+      <aside class="for-ot" aria-labelledby="forot-title">
+        <h3 id="forot-title">What changes for you</h3>
+        <ul class="checks">
+          <li>See the item in your patient's hands before anyone spends money.</li>
+          <li>Your patient's opinion decides what stays. Client-centered selection is built in.</li>
+          <li>One kit order replaces a list of links. Stop being the shopping advisor.</li>
+          <li>Watch real use across several sessions and adjust.</li>
+          <li>Every item's specs on one line: dimensions, weight capacity, grip diameter.</li>
+        </ul>
+        <div class="also">
+          <p><strong>For patients:</strong> try before buying, nothing to order online, and only pay for what works.</p>
+          <p><strong>For caregivers:</strong> no researching, no wasted purchases, no closet full of unused gear.</p>
+          <p>Returned items are cleaned and reused instead of abandoned, so each device helps more people for longer.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 4. Why it works -->
+  <section class="section section-alt" id="why" aria-labelledby="why-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="why-title">Why a trial works</h2>
+        <p>Older adults rely on assistive technology, and a lot of it goes unused.</p>
+      </div>
+      <div class="stats" data-ph="VERIFY">
+        <div class="stat">
+          <div class="stat-num">~90%</div>
+          <p>of chronically disabled older Americans relied at least partly on assistive technology by 2004.<a class="cite" href="#src-aspe" aria-label="Source 1">1</a></p>
+        </div>
+        <div class="stat">
+          <div class="stat-num">~30%</div>
+          <p>of users have abandoned an assistive device one year after receiving it, across the abandonment literature.</p>
+        </div>
+        <div class="stat">
+          <div class="stat-num">29.3%</div>
+          <p>of devices were completely abandoned in one U.S. survey. Two factors stood out: the user's opinion wasn't considered during selection, and the device performed poorly.<a class="cite" href="#src-phillips" aria-label="Source 2">2</a></p>
+        </div>
+      </div>
+      <p class="argument">Devices get abandoned when the patient isn't part of choosing them and when they don't perform. A trial fixes both.</p>
+      <p class="medicare-note" data-ph="VERIFY">Original Medicare generally treats items like shower chairs and grab bars as comfort or convenience items, so the cost falls on patients and families.<a class="cite" href="#src-getsafe" aria-label="Source 3">3</a> Many are on fixed incomes and uneasy ordering online.</p>
+      <ol class="sources" id="sources"></ol>
+    </div>
+  </section>
+
+  <!-- 5. What we heard -->
+  <section class="section" aria-labelledby="heard-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="heard-title">What we heard from OTs</h2>
+      </div>
+      <div class="heard" data-ph="VERIFY">
+        <blockquote><p>“I often end up acting as a shopping advisor.”</p><cite>Occupational therapist, interview</cite></blockquote>
+        <blockquote><p>“I can recommend products, but it's up to them to buy it and figure out how to use it.”</p><cite>Occupational therapist, interview</cite></blockquote>
+        <blockquote><p>“I wouldn't know for sure which tool will work best for them until it's in their hands.”</p><cite>Occupational therapist, interview</cite></blockquote>
+      </div>
+      <div class="heard-more" data-ph="VERIFY">
+        <p>From older adults: “I have no idea how to use Amazon.” “My OT gave me the link, but someone else will have to get it for me.”</p>
+        <p>From caregivers: “I want to give them the best products, but I don't always have the time or money.” “I hate buying stuff they never use.”</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Catalog -->
+  <section class="section section-alt" id="catalog" aria-labelledby="catalog-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="catalog-title">What's in the catalog</h2>
+        <p>Everyday, low-cost devices, organized by daily activity. Nothing that needs drilling: clamp-on, tension-mounted or freestanding only.</p>
+      </div>
+      <ul class="cat-index" id="cat-index"></ul>
+      <p style="margin-top:28px"><a class="btn btn-go" href="catalog.html">Browse the full catalog</a></p>
+    </div>
+  </section>
+
+  <!-- 7. Pricing -->
+  <section class="section" id="pricing" aria-labelledby="pricing-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="pricing-title">Pricing</h2>
+      </div>
+      <div class="price-block" data-ph="PLACEHOLDER">
+        <div>
+          <div class="price-big">~<span data-cfg="kit.typicalRent" data-fmt="money"></span> <small>per kit, per month</small></div>
+          <p class="price-how">A kit costs the sum of its items. Each item has its own monthly rent, from <strong id="rent-min"></strong> to <strong id="rent-max"></strong>, shown in the catalog and totaled in your kit as you build it.</p>
+        </div>
+        <div>
+          <table class="rent-example" aria-labelledby="rent-ex-cap">
+            <caption id="rent-ex-cap"><span data-story="patient"></span>'s kit</caption>
+            <tbody id="rent-rows"></tbody>
+            <tfoot><tr><th scope="row">Kit price, per month</th><td id="rent-total"></td></tr></tfoot>
+          </table>
+          <ul class="price-terms">
+            <li>Up to <strong data-cfg="kit.maxItems"></strong> items in each kit</li>
+            <li>Extend month by month at the same rent</li>
+            <li>Rent paid is credited toward anything your patient keeps</li>
+            <li>Prepaid return label included</li>
+          </ul>
+        </div>
+        <a class="btn btn-go btn-lg" href="catalog.html">Build a trial kit</a>
+      </div>
+      <p class="small muted" style="margin-top:16px">Who pays for the kit is still being worked out with pilot clinics. <a href="#faq-who-pays">See the FAQ</a>.</p>
+    </div>
+  </section>
+
+  <!-- 8. Cleaning and returns -->
+  <section class="section section-alt" id="cleaning" aria-labelledby="cleaning-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="cleaning-title">Cleaning and returns</h2>
+        <p>Every catalog item has a cleaning class. It decides whether an item can come back and go out again.</p>
+      </div>
+      <table class="clean-table" data-ph="VERIFY">
+        <tbody id="clean-rows"></tbody>
+      </table>
+      <div class="returns">
+        <div><h3>Prepaid returns</h3><p>Each kit ships with a prepaid label. Pack up what your patient isn't keeping and drop it off.</p></div>
+        <div><h3>Inspected before reuse</h3><p>Returns are checked for wear and function, cleaned to their class, and sealed before going back on the shelf.</p></div>
+        <div><h3>Refurbished, discounted</h3><p>Items that pass inspection are offered to future patients as refurbished trial units at a lower purchase price.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. FAQ -->
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head"><h2 id="faq-title">Questions</h2></div>
+      <div class="faq">
+        <details id="faq-who-pays" data-ph="PLACEHOLDER"><summary>Who pays for the trial?</summary><div class="a"><p>We're testing three options with pilot clinics: the patient pays the kit rent, the clinic pays, or the clinic subscribes for a set number of kits each month. Tell us what would work for your setting.</p></div></details>
+        <details><summary>How long is a trial?</summary><div class="a"><p>About <span data-cfg="kit.sessions"></span> sessions. <span data-ph="PLACEHOLDER">Kits are out for a month and can be extended month by month.</span></p></div></details>
+        <details><summary>What does “refurbished” mean?</summary><div class="a"><p>A returned trial item that passed inspection and cleaning. Same specs as new, with a discounted purchase price.</p></div></details>
+        <details data-ph="VERIFY"><summary>How do you clean returned items?</summary><div class="a"><p>By cleaning class. Class A items (hard surfaces, no skin or mouth contact) get standard cleaning. Class B items (skin contact, bathing, toileting) get high-level disinfection. Class C items (anything that touches the mouth, or can't be credibly sanitized) are new only: you trial a demo unit in session, and your patient gets a new one if they keep it.</p></div></details>
+        <details data-ph="PLACEHOLDER"><summary>What if something comes back damaged or doesn't come back?</summary><div class="a"><p>Policy to be decided. Normal wear from a trial is expected and costs nothing.</p></div></details>
+        <details data-ph="VERIFY"><summary>Why not my state's Assistive Technology Act loan program?</summary><div class="a"><p>Every U.S. state runs one, and many offer free short-term loans. They're great, and we'd point you to them for higher-tech devices. <span data-brand></span> focuses on a curated catalog of everyday, low-cost items, fast shipping to your clinic or the patient's home, and the option to keep what works without a separate purchase.</p></div></details>
+        <details><summary>Can I trial grab bars?</summary><div class="a"><p>Not wall-mounted ones. We don't stock anything that needs permanent installation. Instead there are <a href="catalog.html#tub-safety">clamp-on tub rails</a> and <a href="catalog.html#mobility-home">tension-mounted floor-to-ceiling poles</a>.</p></div></details>
+        <details><summary>Where do you deliver?</summary><div class="a"><p><span data-cfg="serviceArea"></span> to start.</p></div></details>
+        <details><summary>Do you need patient information?</summary><div class="a"><p>No. Use your own reference code when you order. Please don't enter patient names or health details.</p></div></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 10. Footer -->
+<footer class="site-footer" id="about">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h2>Get early access</h2>
+        <p class="muted">We're starting with a small group of OTs in <span data-cfg="serviceArea"></span>. Leave your details and we'll be in touch.</p>
+        <form id="early-form" novalidate>
+          <div class="two">
+            <div class="form-row"><label for="ea-name">Name</label><input id="ea-name" name="name" type="text" autocomplete="name" required></div>
+            <div class="form-row"><label for="ea-email">Work email</label><input id="ea-email" name="email" type="email" autocomplete="email" required></div>
+          </div>
+          <div class="two">
+            <div class="form-row"><label for="ea-clinic">Clinic or agency</label><input id="ea-clinic" name="clinic" type="text" autocomplete="organization"></div>
+            <div class="form-row"><label for="ea-setting">Setting</label>
+              <select id="ea-setting" name="setting"><option>Outpatient</option><option>Home health</option><option>Skilled nursing</option><option>Other</option></select></div>
+          </div>
+          <button class="btn btn-go" type="submit">Request early access</button>
+          <p class="form-ok" id="early-ok" hidden role="status"></p>
+        </form>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p><a data-ph="PLACEHOLDER" id="contact-email" href="#"></a></p>
+        <h3>Service area</h3>
+        <p class="muted"><span data-cfg="serviceArea"></span> to start.</p>
+      </div>
+      <div>
+        <h3>About</h3>
+        <p class="muted" data-ph="PLACEHOLDER"><span data-brand></span> is a small team working with occupational therapists to make assistive technology easier to get right the first time. Team bios coming soon.</p>
+        <p><a href="catalog.html">Catalog</a> · <a href="#faq">FAQ</a> · <a href="kit.html">Your kit</a></p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year></span> <span data-brand></span>. Demo site; prices and policies are not final.</span>
+      <span>
+        <span class="ph-legend"><b class="l-ph">placeholder</b> &nbsp; <b class="l-vf">verify</b> &nbsp;</span>
+        <button class="ph-toggle" type="button" data-ph-toggle aria-pressed="false">Highlight placeholders</button>
+      </span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
