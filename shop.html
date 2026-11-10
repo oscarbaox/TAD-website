@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-page="Equipment"></title>
+  <meta name="description" content="Try helpful home equipment, like a shower chair or lift chair, at home for a month. Keep what helps and send back the rest.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/consumer.css">
+  <script src="assets/config.js"></script>
+  <script src="assets/products.js"></script>
+  <script src="assets/shop-data.js"></script>
+  <script src="assets/icons.js"></script>
+  <script src="assets/pictures.js"></script>
+  <script src="assets/app.js"></script>
+  <script src="assets/consumer.js" defer></script>
+</head>
+<body class="consumer">
+<a class="skip" href="#main">Skip to content</a>
+<div id="live" class="sr-only" aria-live="polite"></div>
+
+<div class="ot-strip">
+  <div class="wrap"><a href="ot.html">Are you an occupational therapist?</a></div>
+</div>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html">
+      <svg class="logo-mark" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="20" height="20" rx="3"/><path d="m8 13.5 3.5 3.5L18 9.5"/></svg>
+      <span data-brand></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#how" class="nav-text">How it works</a>
+      <a href="shop.html" class="nav-text" aria-current="page">Equipment</a>
+      <a href="my-kit.html" class="kit-link" data-kit-link>My kit <span class="kit-count" data-kit-count>0</span></a>
+      <a class="btn btn-line call-btn" data-tel href="#"><span class="call-word">Call&nbsp;</span><span class="num" data-cfg="phone" data-ph="PLACEHOLDER"></span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="c-section" style="padding-top:48px" aria-labelledby="shop-title">
+    <div class="wrap">
+      <div class="c-head">
+        <h1 id="shop-title">Equipment you can try at home</h1>
+        <p>Prices are per month. If you keep something, what you've paid counts toward buying it.</p>
+      </div>
+      <ul class="rooms" id="rooms" aria-label="Show equipment for"></ul>
+      <ul class="cards" id="shop-grid" aria-labelledby="shop-title"></ul>
+      <p class="muted" style="margin-top:40px">Looking for something else? Call us at <a data-tel href="#"><span data-cfg="phone"></span></a>. We carry many more items than these.</p>
+    </div>
+  </section>
+</main>
+<div class="kit-bar" id="kit-bar" hidden>
+  <div class="wrap">
+    <span class="what" id="bar-text" aria-live="off"></span>
+    <a class="btn" href="my-kit.html">See my kit</a>
+  </div>
+</div>
+</main>
+
+<footer class="c-footer">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <h2><span data-brand></span></h2>
+        <p>Try home equipment before you buy it. Serving <span data-cfg="serviceArea"></span>.</p>
+        <p><a class="ot-link" href="ot.html">Are you an occupational therapist?</a></p>
+      </div>
+      <div>
+        <h2>Pages</h2>
+        <ul><li><a href="shop.html">Equipment</a></li><li><a href="my-kit.html">My kit</a></li><li><a href="index.html#how">How it works</a></li><li><a href="index.html#faq">Common questions</a></li></ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul><li><a data-tel href="#"><span data-cfg="phone"></span></a></li><li><a data-mailto href="#" data-ph="PLACEHOLDER"><span data-cfg="contactEmail"></span></a></li></ul>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>© <span data-year></span> <span data-brand></span>. Demo site; prices and policies are not final.</span>
+      <span><span class="ph-legend"><b class="l-ph">placeholder</b> &nbsp; <b class="l-vf">verify</b> &nbsp;</span><button class="ph-toggle" type="button" data-ph-toggle aria-pressed="false">Highlight placeholders</button></span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

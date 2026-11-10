@@ -4,11 +4,23 @@ A static, no-build demo of the landing page, catalog and trial-kit checkout. Ope
 
 ## Pages
 
+**Consumer site** (older adults and families; the front door)
+
 | File | What it is |
 |---|---|
-| `index.html` | Landing page: recommendation slip, "same list, two outcomes," how it works, research, pricing, cleaning, FAQ, early access |
+| `index.html` | Consumer landing: example kit, how it works in 3 steps, cost example, popular items, FAQ, phone number. Top strip links to the OT site ("Are you an occupational therapist?") |
+| `shop.html` | 10 common items as picture cards, filter by room, add to kit, sticky running total. Deep link: `shop.html#item-TL-101` |
+| `my-kit.html` | Kit with pictures and monthly total, delivery form (no health info), confirmation |
+
+**OT site**
+
+| File | What it is |
+|---|---|
+| `ot.html` | OT landing page: recommendation slip, "same list, two outcomes," how it works, research, pricing, cleaning, FAQ, early access |
 | `catalog.html` | Spec-first catalog: search (`/` to focus), filters, expandable rows, add to kit, kit drawer. Deep links: `catalog.html#RG-102`, `#RG-102-R` (refurb), `#cat-bathing`, `?q=tremor` |
 | `kit.html` | Kit review, mock checkout (no patient data), confirmation |
+
+Both sites share one kit (same browser storage), one product list and one config.
 
 ## Where to change things
 
@@ -21,8 +33,11 @@ A static, no-build demo of the landing page, catalog and trial-kit checkout. Ope
 | Search condition mappings ("parkinson's" → tremor) | `assets/config.js` → `conditionSynonyms` |
 | Sources / citations | `assets/config.js` → `sources` |
 | Products, prices, specs, families, columns | `assets/products.js` |
+| Which 10 items the consumer shop shows, their plain-language copy, rooms | `assets/shop-data.js` |
+| Consumer product pictures | `assets/pictures.js` (illustrations), or add `photo:` to an item in `shop-data.js` |
+| Phone number and hours (consumer site) | `assets/config.js` → `phone`, `phoneHours` |
 | Family icons | `assets/icons.js` |
-| Colors and type | `assets/styles.css` → `:root` tokens |
+| Colors and type | `assets/styles.css` → `:root` tokens; consumer sizing in `assets/consumer.css` |
 
 ## Placeholders
 

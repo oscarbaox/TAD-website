@@ -17,6 +17,8 @@
     shortName: "BorrowCare",
     serviceArea: "Greater Boston",
     contactEmail: "hello@example.com", // PLACEHOLDER
+    phone: "(555) 010-0100",            // PLACEHOLDER — shown large on the consumer site
+    phoneHours: "Monday to Friday, 9 to 5", // PLACEHOLDER
     storageKey: "trialKit.v1",          // kit state in localStorage (brand-neutral on purpose)
 
     // Kit price = sum of each item's monthly rent (rentPerMonth in products.js).

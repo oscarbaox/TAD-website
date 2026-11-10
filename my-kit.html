@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-page="My kit"></title>
+  <meta name="description" content="Try helpful home equipment, like a shower chair or lift chair, at home for a month. Keep what helps and send back the rest.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/consumer.css">
+  <script src="assets/config.js"></script>
+  <script src="assets/products.js"></script>
+  <script src="assets/shop-data.js"></script>
+  <script src="assets/icons.js"></script>
+  <script src="assets/pictures.js"></script>
+  <script src="assets/app.js"></script>
+  <script src="assets/consumer.js" defer></script>
+</head>
+<body class="consumer">
+<a class="skip" href="#main">Skip to content</a>
+<div id="live" class="sr-only" aria-live="polite"></div>
+
+<div class="ot-strip">
+  <div class="wrap"><a href="ot.html">Are you an occupational therapist?</a></div>
+</div>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html">
+      <svg class="logo-mark" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="20" height="20" rx="3"/><path d="m8 13.5 3.5 3.5L18 9.5"/></svg>
+      <span data-brand></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#how" class="nav-text">How it works</a>
+      <a href="shop.html" class="nav-text">Equipment</a>
+      <a href="my-kit.html" class="kit-link" data-kit-link aria-current="page">My kit <span class="kit-count" data-kit-count>0</span></a>
+      <a class="btn btn-line call-btn" data-tel href="#"><span class="call-word">Call&nbsp;</span><span class="num" data-cfg="phone" data-ph="PLACEHOLDER"></span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="c-section" style="padding-top:48px">
+    <div class="wrap">
+      <div id="mk-main">
+        <h1 id="mk-title" tabindex="-1">My trial kit</h1>
+        <div id="mk-empty" class="mk-empty" hidden>
+          <p>Your kit is empty.</p>
+          <a class="btn btn-go btn-lg" href="shop.html">See the equipment</a>
+        </div>
+        <div id="mk-filled" class="mk-grid">
+          <div>
+            <h2 class="sr-only">Items in your kit</h2>
+            <ul class="mk-list" id="mk-list"></ul>
+            <p class="big-note" id="mk-big" hidden></p>
+            <p><a href="shop.html">Add more items</a></p>
+            <div class="mk-sum" data-ph="PLACEHOLDER">
+              <h2 class="sr-only">Cost</h2>
+              <div class="row first"><span>First month, <span id="mk-count"></span></span><span class="v" id="mk-first"></span></div>
+              <div class="row"><span>If you send everything back</span><span class="v" id="mk-none"></span></div>
+              <div class="row"><span>If you keep everything</span><span class="v" id="mk-all"></span></div>
+              <p id="mk-credit">What you pay each month counts toward anything you keep.</p>
+              <p>Nothing is charged until your kit is delivered.</p>
+            </div>
+          </div>
+          <form class="c-form" id="order" novalidate aria-labelledby="order-title">
+            <h2 id="order-title">Where should we deliver it?</h2>
+            <p class="privacy"><strong>We only need delivery details.</strong> Please don't tell us about health conditions or medical history.</p>
+            <div class="form-row"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" aria-describedby="err-name" required><p class="err" id="err-name" hidden></p></div>
+            <div class="form-row"><label for="f-phone">Phone number</label><p class="hint" id="hint-phone">We'll call to arrange a delivery time.</p><input id="f-phone" name="phone" type="tel" autocomplete="tel" aria-describedby="hint-phone err-phone" required><p class="err" id="err-phone" hidden></p></div>
+            <div class="form-row"><label for="f-email">Email <span class="muted" style="font-weight:400">(optional)</span></label><input id="f-email" name="email" type="email" autocomplete="email" aria-describedby="err-email"><p class="err" id="err-email" hidden></p></div>
+            <div class="form-row"><label for="f-street">Street address</label><input id="f-street" name="street" type="text" autocomplete="street-address" aria-describedby="err-street" required><p class="err" id="err-street" hidden></p></div>
+            <div class="form-row"><label for="f-town">Town and ZIP code</label><input id="f-town" name="town" type="text" autocomplete="address-level2" aria-describedby="err-town" required><p class="err" id="err-town" hidden></p></div>
+            <fieldset>
+              <legend>Who is this for?</legend>
+              <label class="choice"><input type="radio" name="who" value="me" checked> Me</label>
+              <label class="choice"><input type="radio" name="who" value="other"> Someone I care for</label>
+            </fieldset>
+            <div class="form-row"><label for="f-date">Preferred delivery day <span class="muted" style="font-weight:400">(optional)</span></label><input id="f-date" name="date" type="date" aria-describedby="err-date"><p class="err" id="err-date" hidden></p></div>
+            <button class="btn btn-go btn-lg submit" type="submit">Send my request</button>
+            <p class="muted" style="font-size:1.0625rem; margin-top:12px">This is a demo. Nothing will be sent or charged.</p>
+          </form>
+        </div>
+      </div>
+
+      <div id="mk-done" class="c-done" tabindex="-1" hidden>
+        <span class="check"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+        <h1>Thank you. We've got your request.</h1>
+        <p style="font-size:1.375rem">We'll call you at <strong id="done-phone"></strong> within one business day to arrange delivery.</p>
+        <table><tbody id="done-rows"></tbody></table>
+        <p class="muted">Demo only: nothing was sent or charged.</p>
+        <p style="display:flex; gap:16px; flex-wrap:wrap"><a class="btn btn-line" href="index.html">Back to home</a><button class="btn btn-quiet" type="button" id="done-new">Start a new kit</button></p>
+      </div>
+    </div>
+  </section>
+</main>
+</main>
+
+<footer class="c-footer">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <h2><span data-brand></span></h2>
+        <p>Try home equipment before you buy it. Serving <span data-cfg="serviceArea"></span>.</p>
+        <p><a class="ot-link" href="ot.html">Are you an occupational therapist?</a></p>
+      </div>
+      <div>
+        <h2>Pages</h2>
+        <ul><li><a href="shop.html">Equipment</a></li><li><a href="my-kit.html">My kit</a></li><li><a href="index.html#how">How it works</a></li><li><a href="index.html#faq">Common questions</a></li></ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul><li><a data-tel href="#"><span data-cfg="phone"></span></a></li><li><a data-mailto href="#" data-ph="PLACEHOLDER"><span data-cfg="contactEmail"></span></a></li></ul>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>© <span data-year></span> <span data-brand></span>. Demo site; prices and policies are not final.</span>
+      <span><span class="ph-legend"><b class="l-ph">placeholder</b> &nbsp; <b class="l-vf">verify</b> &nbsp;</span><button class="ph-toggle" type="button" data-ph-toggle aria-pressed="false">Highlight placeholders</button></span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

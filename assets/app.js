@@ -5,6 +5,7 @@
  *   <span data-cfg="kit.maxItems"></span> → value from SITE
  *   <title data-page="Catalog">            → "Catalog — {SITE.name}"
  *   <span data-kit-count></span>           → items in the trial kit
+ *   <a data-tel>                           → href="tel:{SITE.phone}"
  */
 (function () {
   const { SITE, CATALOG } = window;
@@ -95,6 +96,8 @@
       const v = get(SITE, el.dataset.cfg);
       el.textContent = el.dataset.fmt === "money" ? SITE.money(v) : v;
     });
+    root.querySelectorAll("[data-mailto]").forEach((el) => (el.href = "mailto:" + SITE.contactEmail));
+    root.querySelectorAll("[data-tel]").forEach((el) => (el.href = "tel:" + SITE.phone.replace(/[^\d+]/g, "")));
   }
 
   function initPlaceholders() {
@@ -117,7 +120,7 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     const t = document.querySelector("title");
-    document.title = t?.dataset.page ? `${t.dataset.page} — ${SITE.name}` : `${SITE.name} — try assistive tech before buying`;
+    document.title = t?.dataset.page ? `${t.dataset.page} — ${SITE.name}` : `${SITE.name} — try home equipment before you buy it`;
     document.querySelectorAll("[data-icon]").forEach((el) => (el.innerHTML = window.icon(el.dataset.icon, +(el.dataset.size || 24))));
     bind();
     renderCounts();
