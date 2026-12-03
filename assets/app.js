@@ -5,7 +5,8 @@
  *   <span data-cfg="kit.maxItems"></span> → value from SITE
  *   <title data-page="Catalog">            → "Catalog — {SITE.name}"
  *   <span data-kit-count></span>           → items in the trial kit
- *   <a data-tel>                           → href="tel:{SITE.phone}"
+ *   <span data-kit-plan></span>            → "Medium · $50/mo"
+ *   <span data-tier="low" data-tier-field="fee"> → a field of a tier, money-formatted if a price
  */
 (function () {
   const { SITE, CATALOG } = window;
@@ -17,41 +18,66 @@
   };
 
   // ── Trial kit ────────────────────────────────────────────────────────────
+  // items: [{ sku }]. The plan (tier) is the higher of what the items need and
+  // what the OT picked. Class C items are purchases, not rentals.
   const listeners = new Set();
-  let items = (store.get(SITE.storageKey) || []).filter((i) => CATALOG.bySku[i.sku]);
+  const tierKey = SITE.storageKey + ".tier";
+  const load = () => (store.get(SITE.storageKey) || []).filter((i) => i && CATALOG.bySku[i.sku]);
+  let items = load();
+  let chosenTier = store.get(tierKey); // tier id or null (automatic)
 
+  const product = (i) => CATALOG.bySku[i.sku || i];
   const Kit = {
-    key: (sku, cond) => `${sku}:${cond}`,
     items: () => items.slice(),
     count: () => items.length,
     isFull: () => items.length >= SITE.kit.maxItems,
-    has: (sku, cond) => items.some((i) => i.sku === sku && i.cond === cond),
-    price(i) {
-      const p = CATALOG.bySku[i.sku];
-      return i.cond === "refurb" ? p.buyPriceRefurb : p.buyPriceNew;
+    has: (sku) => items.some((i) => i.sku === sku),
+    price: (i) => product(i).buyPriceNew,
+    isRental: (i) => product(i).rentable,
+    rentals: () => items.filter((i) => product(i).rentable),
+    purchases: () => items.filter((i) => !product(i).rentable),
+    // The lowest tier that covers every rental item (Low for any non-empty kit).
+    requiredTier() {
+      if (!items.length) return null;
+      return Kit.rentals().reduce((best, i) => {
+        const t = SITE.tierFor(Kit.price(i));
+        return SITE.tierIndex(t.id) > SITE.tierIndex(best.id) ? t : best;
+      }, SITE.tiers[0]);
     },
-    add(sku, cond) {
-      if (Kit.has(sku, cond)) return { ok: false, reason: "already" };
+    chosenTier: () => chosenTier,
+    setTier(id) { chosenTier = id; store.set(tierKey, id); commit(); },
+    tier() {
+      const req = Kit.requiredTier();
+      if (!req) return null;
+      const pick = SITE.tiers.find((t) => t.id === chosenTier);
+      return pick && SITE.tierIndex(pick.id) > SITE.tierIndex(req.id) ? pick : req;
+    },
+    // The rental item that sets the required tier (for "set by …" copy).
+    priciestRental() {
+      return Kit.rentals().map(product).sort((a, b) => b.buyPriceNew - a.buyPriceNew)[0] || null;
+    },
+    add(sku) {
+      if (Kit.has(sku)) return { ok: false, reason: "already" };
       if (Kit.isFull()) return { ok: false, reason: "full" };
-      items.push({ sku, cond });
+      const before = Kit.tier();
+      items.push({ sku });
       commit();
-      return { ok: true };
+      return { ok: true, tierChanged: before?.id !== Kit.tier().id };
     },
-    remove(sku, cond) {
-      items = items.filter((i) => !(i.sku === sku && i.cond === cond));
+    remove(sku) {
+      items = items.filter((i) => i.sku !== sku);
       commit();
     },
-    clear() { items = []; commit(); },
-    rent(i) { return CATALOG.bySku[i.sku].rentMonthly; },
+    clear() { items = []; chosenTier = null; store.set(tierKey, null); commit(); },
     totals() {
-      const keepAll = items.reduce((s, i) => s + Kit.price(i), 0);
-      const rent = items.reduce((s, i) => s + Kit.rent(i), 0) * SITE.kit.trialMonths;
-      const credited = SITE.kit.rentCreditedToPurchases;
+      const tier = Kit.tier();
+      const fee = tier ? tier.fee : 0;
+      const valueOut = Kit.rentals().reduce((s, i) => s + Kit.price(i), 0);
+      const buyNew = Kit.purchases().reduce((s, i) => s + Kit.price(i), 0);
       return {
-        rent,
-        keepAll,
-        // What the patient pays in total if they keep everything.
-        keepAllTotal: credited ? Math.max(rent, keepAll) : rent + keepAll,
+        tier, fee, valueOut, buyNew,
+        keepNothing: fee + buyNew,            // fee + items sold new
+        keepAll: fee + buyNew + valueOut,     // fee isn't credited toward items kept
       };
     },
     onChange(fn) { listeners.add(fn); },
@@ -62,21 +88,22 @@
     listeners.forEach((fn) => fn(Kit));
   }
   function renderCounts() {
-    const rent = items.reduce((s, i) => s + Kit.rent(i), 0);
+    const t = Kit.tier();
     document.querySelectorAll("[data-kit-count]").forEach((el) => {
       el.textContent = items.length;
       el.closest("[data-kit-link]")?.setAttribute("aria-label",
-        `Trial kit, ${items.length} item${items.length === 1 ? "" : "s"}${items.length ? `, ${SITE.money(rent)} per month` : ""}`);
+        `Trial kit, ${items.length} item${items.length === 1 ? "" : "s"}${t ? `, ${t.name} plan, ${SITE.money(t.fee)} per month` : ""}`);
     });
-    document.querySelectorAll("[data-kit-rent]").forEach((el) => {
-      el.textContent = items.length ? `${SITE.money(rent)}/mo` : "";
-      el.hidden = !items.length;
+    document.querySelectorAll("[data-kit-plan]").forEach((el) => {
+      el.textContent = t ? `${t.name} · ${SITE.money(t.fee)}/mo` : "";
+      el.hidden = !t;
     });
   }
   // Keep tabs in sync.
   window.addEventListener("storage", (e) => {
-    if (e.key !== SITE.storageKey) return;
-    items = (store.get(SITE.storageKey) || []).filter((i) => CATALOG.bySku[i.sku]);
+    if (e.key !== SITE.storageKey && e.key !== tierKey) return;
+    items = load();
+    chosenTier = store.get(tierKey);
     renderCounts();
     listeners.forEach((fn) => fn(Kit));
   });
@@ -97,7 +124,11 @@
       el.textContent = el.dataset.fmt === "money" ? SITE.money(v) : v;
     });
     root.querySelectorAll("[data-mailto]").forEach((el) => (el.href = "mailto:" + SITE.contactEmail));
-    root.querySelectorAll("[data-tel]").forEach((el) => (el.href = "tel:" + SITE.phone.replace(/[^\d+]/g, "")));
+    root.querySelectorAll("[data-tier]").forEach((el) => {
+      const t = SITE.tiers.find((x) => x.id === el.dataset.tier);
+      const f = el.dataset.tierField || "fee";
+      if (t) el.textContent = ["fee", "maxPrice", "valueOut"].includes(f) ? SITE.money(t[f]) : t[f];
+    });
   }
 
   function initPlaceholders() {

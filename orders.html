@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-page="Your orders"></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/config.js"></script>
+  <script src="assets/products.js"></script>
+  <script src="assets/icons.js"></script>
+  <script src="assets/app.js"></script>
+  <script src="assets/kit-ui.js"></script>
+  <script src="assets/orders-store.js"></script>
+  <script src="assets/orders.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div id="live" class="sr-only" aria-live="polite"></div>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="ot.html">
+      <svg class="logo-mark" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="20" height="20" rx="3"/><path d="m8 13.5 3.5 3.5L18 9.5"/></svg>
+      <span data-brand></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="ot.html#how" class="nav-text">How it works</a>
+      <a href="orders.html" class="nav-text nav-keep" aria-current="page">Orders</a>
+      <a href="kit.html" class="kit-link" data-kit-link>Kit <span class="kit-count" data-kit-count>0</span> <span class="kit-plan" data-kit-plan hidden></span></a>
+      <a href="catalog.html" class="btn btn-line">Catalog</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <div class="orders-page">
+    <h1 style="font-size:2rem">Your orders</h1>
+    <p class="muted">Every kit you've ordered, by patient reference code. When a trial ends, report what your patient keeps. We charge them through the same payment link, and the rest goes back in the prepaid return box.</p>
+    <div class="orders-tools">
+      <div class="form-row">
+        <label for="o-find">Find a patient</label>
+        <input id="o-find" type="search" autocomplete="off" spellcheck="false" placeholder="Reference code, e.g. PT-0412">
+      </div>
+      <p class="small muted" style="margin:0">Demo: orders are saved in this browser only.</p>
+    </div>
+    <div id="order-list"></div>
+    <div class="empty-state" id="orders-empty" hidden>
+      <strong>No orders yet.</strong>
+      <p>Build a kit from the catalog, or load a sample order to see how reporting works.</p>
+      <p><a class="btn btn-go" href="catalog.html">Open the catalog</a> <button type="button" class="btn btn-line" id="load-sample">Load a sample order</button></p>
+    </div>
+    <p class="empty-state" id="orders-nomatch" hidden>No orders match that reference code.</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-bottom">
+      <span>© <span data-year></span> <span data-brand></span>. Demo site; prices and policies are not final. Questions about an order? <a data-mailto href="#" data-ph="PLACEHOLDER"><span data-cfg="contactEmail"></span></a></span>
+      <span>
+        <span class="ph-legend"><b class="l-ph">placeholder</b> &nbsp; <b class="l-vf">verify</b> &nbsp;</span>
+        <button class="ph-toggle" type="button" data-ph-toggle aria-pressed="false">Highlight placeholders</button>
+      </span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

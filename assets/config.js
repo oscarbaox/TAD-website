@@ -16,26 +16,37 @@
     name: "BorrowCare",
     shortName: "BorrowCare",
     serviceArea: "Greater Boston",
-    contactEmail: "hello@example.com", // PLACEHOLDER
-    phone: "(555) 010-0100",            // PLACEHOLDER — shown large on the consumer site
-    phoneHours: "Monday to Friday, 9 to 5", // PLACEHOLDER
-    storageKey: "trialKit.v1",          // kit state in localStorage (brand-neutral on purpose)
+    contactEmail: "hello@example.com", // PLACEHOLDER — for OTs; patients go through their OT
+    storageKey: "trialKit.v2",          // kit state in localStorage (brand-neutral on purpose)
 
-    // Kit price = sum of each item's monthly rent (rentPerMonth in products.js).
+    // Monthly plans. The patient (or family) pays one fee a month for unlimited
+    // rentals of items in their tier. An item's tier comes from its retail price;
+    // a kit's tier is set by its most expensive rental item. Order matters: low → high.
+    // valueOut is the plan's estimate of equipment out at once; examples are SKUs.
+    tiers: [
+      { id: "starter",       name: "Starter",       fee: 35, maxPrice: 19.99, covers: "Items under $20",
+        plain: "Small helpers, like a grabber or a sock helper", valueOut: 55,
+        examples: ["RG-101", "DS-101", "DF-301", "HG-101"] },
+      { id: "medium",    name: "Medium",    fee: 50, maxPrice: 50,    covers: "Everything in Low, plus items up to $50",
+        plain: "Adds bathroom items, like a shower chair or a raised toilet seat", valueOut: 115,
+        examples: ["BS-101", "TA-101", "TF-102"] },
+      { id: "everything", name: "Everything", fee: 70, maxPrice: 120,   covers: "Everything we carry, up to $120",
+        plain: "Everything we carry, including a tub transfer bench", valueOut: 215,
+        examples: ["BS-103", "BS-104"] },
+    ],
+
     kit: {
-      maxItems: 8,           // PLACEHOLDER
-      trialMonths: 1,        // PLACEHOLDER — first rental period
-      typicalRent: 40,       // PLACEHOLDER — "about $40 a kit" in marketing copy
-      sessions: 3,
-      rentCreditedToPurchases: true, // PLACEHOLDER — rent paid counts toward items kept
-      extendable: true,      // PLACEHOLDER — billed month by month at the same rent
+      maxItems: 10,          // PLACEHOLDER — cap on items out at once (open question in the plan)
+      sessions: 3,           // typical home visits during a trial
+      feeCreditedToPurchases: false, // the fee is a service fee, not a deposit
+      deliverTo: "ot",       // PLACEHOLDER — "ot" (assumed) or "home"; see FAQ
+      leadDays: 2,           // earliest delivery, in days from today
     },
 
     // Fields shown with a dashed outline when "Highlight placeholders" is on.
     flags: {
-      kitRent: PH, maxItems: PH, trialMonths: PH, rentCredit: PH,
-      prices: PH, contact: PH, whoPays: PH, damagePolicy: PH,
-      medicare: VERIFY, research: VERIFY, cleaning: VERIFY, atAct: VERIFY,
+      tiers: PH, maxItems: PH, delivery: PH, contact: PH, damagePolicy: PH,
+      medicare: VERIFY, research: VERIFY, cleaning: VERIFY, massmatch: VERIFY,
       quotes: VERIFY, mouthContact: VERIFY, story: PH,
     },
 
@@ -50,7 +61,9 @@
         used: ["TF-101"],
       },
       withTrial: {
-        kept: ["EH-101", "TF-101", "BT-201"],
+        // Class C items can't be rented, so they're bought new or skipped.
+        boughtNew: ["EH-101"],
+        kept: ["TF-101", "BT-201"],
       },
     },
 
@@ -89,4 +102,9 @@
 
   // Shared money formatter.
   window.SITE.money = (n) => "$" + (Number.isInteger(n) ? n : n.toFixed(2));
+
+  // Tier helpers. tierFor(price) → tier object, or null if above the top tier.
+  const T = window.SITE.tiers;
+  window.SITE.tierFor = (price) => T.find((t) => price <= t.maxPrice) || null;
+  window.SITE.tierIndex = (id) => T.findIndex((t) => t.id === id);
 })();

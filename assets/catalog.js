@@ -45,39 +45,32 @@
   // ── Render ────────────────────────────────────────────────────────────
   const colsFor = (fam) => fam.cols.filter((c) => c.key !== "type");
 
-  function rowHtml(p, fam, cond) {
-    const id = cond === "refurb" ? `${p.sku}-R` : p.sku;
+  function rowHtml(p, fam) {
     const cols = colsFor(fam);
-    const isC = p.cleaningClass === "C";
-    const price = cond === "refurb"
-      ? `<span class="price-refurb">${money(p.buyPriceRefurb)}</span><span class="price-was"><span class="sr-only">was </span>${money(p.buyPriceNew)}</span>`
-      : money(p.buyPriceNew);
-    const condHtml = cond === "refurb" ? `<span class="cond cond-refurb">Refurb</span>`
-      : isC ? `<span class="cond cond-newonly">New only</span>` : `<span class="cond">New</span>`;
     const add = p.inStock
-      ? `<span class="added-note" aria-hidden="true"></span><button type="button" class="add-btn" data-add="${p.sku}" data-cond="${cond}"></button>`
+      ? `<span class="added-note" aria-hidden="true"></span><button type="button" class="add-btn" data-add="${p.sku}"></button>`
       : `<span class="oos">Out of stock</span>`;
-    return `<tr class="row" id="${id}" data-sku="${p.sku}" data-cond="${cond}">
-      <td class="sku-cell" data-label="Item #"><button type="button" class="sku-btn" aria-expanded="false" aria-controls="d-${id}">${p.sku}${cond === "refurb" ? "-R" : ""}</button></td>
+    const cc = CATALOG.cleaningClasses[p.cleaningClass];
+    return `<tr class="row" id="${p.sku}" data-sku="${p.sku}">
+      <td class="sku-cell" data-label="Item #"><button type="button" class="sku-btn" aria-expanded="false" aria-controls="d-${p.sku}">${p.sku}</button></td>
       <td class="name-cell" data-label="Item">${esc(p.name)}</td>
-      ${cols.map((c) => `<td data-label="${esc(c.label)}" class="${c.num ? "n" : ""}">${esc(p.specs[c.key] ?? "—")}</td>`).join("")}
-      <td data-label="Clean"><span class="cc cc-${p.cleaningClass}" title="${esc(CATALOG.cleaningClasses[p.cleaningClass].label + ": " + CATALOG.cleaningClasses[p.cleaningClass].short)}"><span aria-hidden="true">${p.cleaningClass}</span><span class="sr-only">Class ${p.cleaningClass}, ${esc(CATALOG.cleaningClasses[p.cleaningClass].short)}</span></span></td>
-      <td data-label="Condition">${condHtml}</td>
-      <td data-label="Rent / mo" class="n rent-cell">${money(p.rentMonthly)}</td>
-      <td data-label="Buy" class="n">${price}</td>
+      ${cols.map((c) => `<td data-label="${esc(c.label)}" class="${c.num ? "n" : "t"}">${esc(p.specs[c.key] ?? "—")}</td>`).join("")}
+      <td data-label="Clean"><span class="cc cc-${p.cleaningClass}" title="${esc(cc.label + ": " + cc.short)}"><span aria-hidden="true">${p.cleaningClass}</span><span class="sr-only">Class ${p.cleaningClass}, ${esc(cc.short)}</span></span></td>
+      <td data-label="Tier" class="tier-cell">${KitUI.tierBadge(p)}</td>
+      <td data-label="Retail" class="n">${money(p.buyPriceNew)}</td>
       <td class="add-cell">${add}</td>
     </tr>`;
   }
 
-  function detailHtml(p, cond, colspan) {
-    const id = cond === "refurb" ? `${p.sku}-R` : p.sku;
+  function detailHtml(p, colspan) {
     const cc = CATALOG.cleaningClasses[p.cleaningClass];
     const fam = CATALOG.famById[p.family];
+    const t = p.rentable ? SITE.tierFor(p.buyPriceNew) : null;
     const specs = Object.entries(p.specs).map(([k, v]) => {
       const col = fam.cols.find((c) => c.key === k);
       return `${esc(col ? col.label : k)}: ${esc(v)}`;
     }).join(" · ");
-    return `<tr class="detail" id="d-${id}"><td colspan="${colspan}">
+    return `<tr class="detail" id="d-${p.sku}"><td colspan="${colspan}">
       <div class="detail-grid">
         <div class="detail-wide"><h4>Clinical notes</h4><p>${esc(p.notes)}</p></div>
         <div><h4>Good for</h4><div class="tags">${p.goodFor.map((g) => `<span class="tag">${esc(g)}</span>`).join("")}</div></div>
@@ -87,8 +80,10 @@
         <div><h4>In the box</h4><p>${esc(p.inBox)}</p></div>
         <div><h4>Install</h4><p>${esc(INSTALL[p.install])}</p></div>
         <div><h4>Cleaning</h4><p><strong>${cc.label}.</strong> ${esc(cc.desc)}</p></div>
-        <div><h4>Price</h4><p><strong>${money(p.rentMonthly)}/month</strong> in a trial kit</p><p>Buy: ${money(p.buyPriceNew)} new${p.refurbAvailable ? ` · <span class="price-refurb">${money(p.buyPriceRefurb)} refurbished</span>` : ""}</p></div>
-        <div><h4>Link</h4><p><button type="button" class="copy-link" data-copy="${id}">Copy link to ${id}</button></p></div>
+        <div><h4>Price</h4>${t
+          ? `<p><strong>${esc(t.name)} tier.</strong> Included in the ${esc(t.name)} plan (${money(t.fee)}/month) and above.</p><p>To keep: ${money(p.buyPriceNew)}, retail</p>`
+          : `<p><strong>Sold new only.</strong> Not rented; added to the order as a purchase.</p><p>${money(p.buyPriceNew)}, retail</p>`}</div>
+        <div><h4>Link</h4><p><button type="button" class="copy-link" data-copy="${p.sku}">Copy link to ${p.sku}</button></p></div>
       </div>
     </td></tr>`;
   }
@@ -111,9 +106,9 @@
               <thead><tr>
                 <th scope="col">Item #</th><th scope="col">Item</th>
                 ${cols.map((c) => `<th scope="col" class="${c.num ? "n" : ""}">${esc(c.label)}</th>`).join("")}
-                <th scope="col"><abbr title="Cleaning class">Clean</abbr></th><th scope="col">Cond.</th><th scope="col" class="n"><abbr title="Rent per month in a trial kit">Rent/mo</abbr></th><th scope="col" class="n">Buy</th><th scope="col"><span class="sr-only">Add to kit</span></th>
+                <th scope="col"><abbr title="Cleaning class">Clean</abbr></th><th scope="col"><abbr title="Lowest plan that includes this item">Tier</abbr></th><th scope="col" class="n"><abbr title="Retail price if the patient keeps it">Retail</abbr></th><th scope="col"><span class="sr-only">Add to kit</span></th>
               </tr></thead>
-              <tbody>${prods.map((p) => rowHtml(p, fam, "new") + (p.refurbAvailable ? rowHtml(p, fam, "refurb") : "")).join("")}</tbody>
+              <tbody>${prods.map((p) => rowHtml(p, fam)).join("")}</tbody>
             </table></div>
           </div>`;
         }).join("")}
@@ -127,14 +122,12 @@
   // ── Add-to-kit buttons ───────────────────────────────────────────────
   function paintButtons() {
     $$(".add-btn").forEach((btn) => {
-      const { add: sku, cond } = btn.dataset;
-      const p = CATALOG.bySku[sku];
-      const label = `${p.name}${cond === "refurb" ? ", refurbished" : ""}`;
-      const inKit = Kit.has(sku, cond);
+      const p = CATALOG.bySku[btn.dataset.add];
+      const inKit = Kit.has(p.sku);
       btn.classList.toggle("in", inKit);
       btn.setAttribute("aria-pressed", String(inKit));
       btn.innerHTML = inKit ? "✓ In kit" : "+ Add";
-      btn.setAttribute("aria-label", inKit ? `${label} is in your kit. Activate to remove.` : `Add ${label} to kit`);
+      btn.setAttribute("aria-label", inKit ? `${p.name} is in your kit. Activate to remove.` : `Add ${p.name} to kit`);
     });
   }
   const noteTimers = new WeakMap();
@@ -146,23 +139,25 @@
     clearTimeout(noteTimers.get(note));
     noteTimers.set(note, setTimeout(() => (note.textContent = ""), 2600));
   }
+  const planText = () => { const t = Kit.tier(); return t ? `${t.name} plan, ${money(t.fee)}/mo` : "kit empty"; };
   function onAdd(btn) {
-    const { add: sku, cond } = btn.dataset;
-    const p = CATALOG.bySku[sku];
+    const p = CATALOG.bySku[btn.dataset.add];
     const row = btn.closest("tr");
-    if (Kit.has(sku, cond)) {
-      Kit.remove(sku, cond);
-      flashNote(row, `Removed · kit ${money(Kit.totals().rent)}/mo`);
-      App.announce(`${p.name} removed from kit. ${Kit.count()} of ${SITE.kit.maxItems} items, ${money(Kit.totals().rent)} per month.`);
+    if (Kit.has(p.sku)) {
+      Kit.remove(p.sku);
+      flashNote(row, `Removed · ${planText()}`);
+      App.announce(`${p.name} removed from kit. ${Kit.count()} of ${SITE.kit.maxItems} items, ${planText()}.`);
       return;
     }
-    const r = Kit.add(sku, cond);
+    const r = Kit.add(p.sku);
     if (r.ok) {
-      flashNote(row, `Added · kit ${money(Kit.totals().rent)}/mo`);
-      App.announce(`${p.name} added to kit, ${money(p.rentMonthly)} per month. Kit is now ${Kit.count()} of ${SITE.kit.maxItems} items, ${money(Kit.totals().rent)} per month.`);
+      const msg = !p.rentable ? `Added as a purchase · ${money(p.buyPriceNew)}`
+        : r.tierChanged ? `Added · now ${planText()}` : `Added · ${planText()}`;
+      flashNote(row, msg);
+      App.announce(`${p.name} added to kit${p.rentable ? "" : " as a purchase, sold new"}. ${r.tierChanged ? "Plan changed to " : ""}${planText()}. ${Kit.count()} of ${SITE.kit.maxItems} items.`);
     } else if (r.reason === "full") {
       flashNote(row, `Kit is full (${SITE.kit.maxItems})`, false);
-      App.announce(`Your kit is full. Kits hold up to ${SITE.kit.maxItems} items.`);
+      App.announce(`Your kit is full. Up to ${SITE.kit.maxItems} items can be out at once.`);
     }
   }
 
@@ -173,7 +168,7 @@
     let detail = row.nextElementSibling?.classList.contains("detail") ? row.nextElementSibling : null;
     if (willOpen && !detail) {
       const p = CATALOG.bySku[row.dataset.sku];
-      row.insertAdjacentHTML("afterend", detailHtml(p, row.dataset.cond, row.children.length));
+      row.insertAdjacentHTML("afterend", detailHtml(p, row.children.length));
       detail = row.nextElementSibling;
     }
     btn.setAttribute("aria-expanded", String(willOpen));
@@ -185,13 +180,14 @@
   function applyFilters() {
     const q = $("#q").value;
     const terms = parseQuery(q);
-    const fRefurb = $("#f-refurb").checked;
+    const plan = $('input[name="plan-filter"]:checked')?.value || "";
+    const planIx = plan ? SITE.tierIndex(plan) : Infinity;
     const fNoInstall = $("#f-noinstall").checked;
     const fStock = $("#f-stock").checked;
     const classes = new Set($$('input[name="clean"]:checked').map((i) => i.value));
 
     const okSku = new Set(CATALOG.products.filter((p) =>
-      (!fRefurb || p.refurbAvailable) &&
+      (!p.rentable || SITE.tierIndex(SITE.tierFor(p.buyPriceNew).id) <= planIx) &&
       (!fNoInstall || p.install === "none" || p.install === "freestanding") &&
       (!fStock || p.inStock) &&
       classes.has(p.cleaningClass) &&
@@ -199,8 +195,7 @@
 
     const shownSkus = new Set();
     $$("tr.row").forEach((tr) => {
-      // With the refurb filter on, show only refurb rows.
-      const vis = okSku.has(tr.dataset.sku) && (!fRefurb || tr.dataset.cond === "refurb");
+      const vis = okSku.has(tr.dataset.sku);
       tr.hidden = !vis;
       const d = tr.nextElementSibling?.classList.contains("detail") ? tr.nextElementSibling : null;
       if (d) d.hidden = !vis || tr.querySelector(".sku-btn").getAttribute("aria-expanded") !== "true";
@@ -230,7 +225,8 @@
 
   function resetAll() {
     $("#q").value = "";
-    $("#f-refurb").checked = $("#f-noinstall").checked = $("#f-stock").checked = false;
+    $("#f-noinstall").checked = $("#f-stock").checked = false;
+    $('input[name="plan-filter"][value=""]').checked = true;
     $$('input[name="clean"]').forEach((i) => (i.checked = true));
     applyFilters();
     $("#q").focus();
@@ -245,7 +241,7 @@
     $("#drawer-checkout").style.display = empty ? "none" : "";
   }
 
-  // ── Deep links: #RG-102, #RG-102-R, #cat-bathing, #tub-safety ────────
+  // ── Deep links: #RG-102, #cat-bathing, #tub-safety ───────────────────
   function openHash() {
     const id = decodeURIComponent(location.hash.slice(1));
     if (!id) return;
@@ -320,7 +316,7 @@
       railBody.classList.toggle("open", open);
     });
     $("#rail-cats").addEventListener("click", (e) => {
-      if (e.target.closest("a") && window.matchMedia("(max-width: 959px)").matches) {
+      if (e.target.closest("a") && window.matchMedia("(max-width: 1199px)").matches) {
         railBtn.setAttribute("aria-expanded", "false");
         railBody.classList.remove("open");
       }

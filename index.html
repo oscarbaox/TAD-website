@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title></title>
-  <meta name="description" content="Try helpful home equipment, like a shower chair or lift chair, at home for a month. Keep what helps and send back the rest.">
+  <meta name="description" content="Try helpful home equipment, like a shower chair or a bed rail, at home for a month. Your occupational therapist picks it and sets it up. Keep what helps and send back the rest.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap" rel="stylesheet">
@@ -34,9 +34,9 @@
     </a>
     <nav class="nav" aria-label="Main">
       <a href="#how" class="nav-text">How it works</a>
-      <a href="shop.html" class="nav-text">Equipment</a>
-      <a href="my-kit.html" class="kit-link" data-kit-link>My kit <span class="kit-count" data-kit-count>0</span></a>
-      <a class="btn btn-line call-btn" data-tel href="#"><span class="call-word">Call&nbsp;</span><span class="num" data-cfg="phone" data-ph="PLACEHOLDER"></span></a>
+      <a href="equipment.html" class="nav-text">Equipment</a>
+      <a href="#cost" class="nav-text">Cost</a>
+      <a class="btn btn-go" href="#ask">Ask your OT</a>
     </nav>
   </div>
 </header>
@@ -47,19 +47,20 @@
     <div class="wrap">
       <div>
         <h1 id="hero-title">Try home equipment before you buy it.</h1>
-        <p class="lede">We bring helpful equipment to your home, like a shower chair or a lift chair. Use it for a month. Keep what helps. Send back the rest.</p>
+        <p class="lede">Your occupational therapist picks helpful equipment for you, like a shower chair or a bed rail, and sets it up in your home. Use it for a month. Keep what helps. Send back the rest.</p>
         <div class="ctas">
-          <a class="btn btn-go btn-lg" href="shop.html">See the equipment</a>
-          <a class="btn btn-line btn-lg" href="#how">How it works</a>
+          <a class="btn btn-go btn-lg" href="#how">How it works</a>
+          <a class="btn btn-line btn-lg" href="equipment.html">See the equipment</a>
         </div>
-        <p class="phone-line">Rather talk to someone? Call <a data-tel href="#"><span data-cfg="phone" data-ph="PLACEHOLDER"></span></a>.</p>
+        <p class="ask-line">To get started, <a href="#ask">ask your occupational therapist</a> about <span data-brand></span>.</p>
       </div>
       <section class="kit-card" id="example-kit" aria-labelledby="example-title" data-ph="PLACEHOLDER">
         <h2 id="example-title">An example trial kit</h2>
-        <p class="sub">Three items, delivered to the door</p>
+        <p class="sub">For bathing and dressing, chosen by an OT</p>
         <ul id="example-list"></ul>
-        <div class="total"><span>First month</span><span id="example-total"></span></div>
-        <p class="foot">Keep any of them and what you paid counts toward the price.</p>
+        <div class="total"><span>One monthly price</span><span id="example-total"></span></div>
+        <p class="plan"><span>Store price of all four</span><span id="example-value"></span></p>
+        <p class="foot">Use all of them for the month. Pay the store price only for the ones you keep.</p>
       </section>
     </div>
   </section>
@@ -68,32 +69,44 @@
     <div class="wrap">
       <div class="c-head">
         <h2 id="how-title">How it works</h2>
-        <p>Three simple steps. No doctor's note needed.</p>
+        <p>Your occupational therapist (OT) takes care of it. Nothing to order online.</p>
       </div>
       <ol class="c-steps">
-        <li><h3>Choose what to try</h3><p>Pick from our list of everyday equipment. Not sure what you need? Call us and we'll help you choose.</p></li>
-        <li><h3>Try it at home for a month</h3><p>We deliver it to your door. For big items like lift chairs, we bring them in and set them up.</p></li>
-        <li><h3>Keep what helps</h3><p>Buy the things you like. Send back the rest and we'll pick them up. No charge for returns.</p></li>
+        <li><h3>Your OT chooses</h3><p>Tell your OT what's hard at home. They pick equipment that fits you and your home.</p></li>
+        <li><h3>They bring it and set it up</h3><p>Your OT brings the equipment on a home visit, sets it up, and shows you how to use it.</p></li>
+        <li><h3>Try it for a month</h3><p>Use it every day. If something doesn't fit, your OT can swap it for something else in your plan.</p></li>
+        <li><h3>Keep what helps</h3><p>Buy the things you like at the normal store price. Your OT sends back the rest.</p></li>
       </ol>
     </div>
   </section>
 
   <section class="c-section" id="cost" aria-labelledby="cost-title">
-    <div class="wrap cost">
-      <div>
+    <div class="wrap">
+      <div class="c-head">
         <h2 id="cost-title">What does it cost?</h2>
-        <p class="big">Each item has a small monthly price, shown next to it. <span data-ph="PLACEHOLDER">Most kits come to about <strong data-cfg="kit.typicalRent" data-fmt="money"></strong> a month.</span></p>
-        <p class="big" id="cost-text"></p>
-        <p class="muted">Need more time? Keep trying it month by month at the same price.</p>
+        <p>One price a month. Use as many items in your plan as you need.</p>
       </div>
-      <div class="outcomes" data-ph="PLACEHOLDER">
-        <div class="outcome keep">
-          <span class="thumb" id="cost-keep-thumb"></span>
-          <div><h3>If it helps, keep it</h3><p id="cost-keep"></p></div>
+      <ul class="plans" id="plans" data-ph="PLACEHOLDER"></ul>
+      <ul class="plain-list">
+        <li>Your OT tells you which plan fits the equipment you need.</li>
+        <li>If you keep something, you pay the normal store price for it.</li>
+        <li>You pay online with a secure link your OT gives you. A family member can pay too.</li>
+        <li><span data-ph="PLACEHOLDER">The monthly price pays for delivery, cleaning and care of the equipment. It doesn't count toward items you keep.</span></li>
+      </ul>
+      <div class="cost">
+        <div>
+          <p class="big" id="cost-text" data-ph="VERIFY"></p>
+          <p class="muted">Need more time? Keep trying it month by month.</p>
         </div>
-        <div class="outcome">
-          <span class="thumb" id="cost-return-thumb"></span>
-          <div><h3>If it doesn't, send it back</h3><p id="cost-return"></p></div>
+        <div class="outcomes" data-ph="PLACEHOLDER">
+          <div class="outcome keep">
+            <span class="thumb" id="cost-keep-thumb"></span>
+            <div><h3>If it helps, keep it</h3><p id="cost-keep"></p></div>
+          </div>
+          <div class="outcome">
+            <span class="thumb" id="cost-return-thumb"></span>
+            <div><h3>If it doesn't, send it back</h3><p id="cost-return"></p></div>
+          </div>
         </div>
       </div>
     </div>
@@ -102,13 +115,13 @@
   <section class="c-section alt" id="popular" aria-labelledby="popular-title">
     <div class="wrap">
       <div class="c-head">
-        <h2 id="popular-title">Popular equipment</h2>
-        <p>A few of the things people try most.</p>
+        <h2 id="popular-title">Equipment you can try</h2>
+        <p>A few of the everyday things OTs often suggest.</p>
       </div>
       <ul class="cards four" id="featured"></ul>
-      <p style="margin-top:32px"><a class="btn btn-go btn-lg" href="shop.html">See all the equipment</a></p>
+      <p style="margin-top:32px"><a class="btn btn-go btn-lg" href="equipment.html">See all the equipment</a></p>
     </div>
-  </section> -->
+  </section>
 
   <section class="c-section" id="why" aria-labelledby="why-title">
     <div class="wrap">
@@ -120,14 +133,14 @@
           <p>Will the shower chair fit your tub? Is the couch handle the right height? You'll know after a day or two.</p>
         </li>
         <li>
-          <span class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="1.5"/><path d="M9 7V4h6v3"/><path d="m4 4 16 16"/></svg></span>
-          <h3>No more closet full of gear</h3>
-          <p>Lots of equipment bought online ends up unused. Trying first means you only pay for what really helps.</p>
+          <span class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a5 5 0 0 1 5 5c0 2.5-2 4.5-5 5-3-.5-5-2.5-5-5a5 5 0 0 1 5-5Z"/><path d="M4 22c0-4 3.5-7 8-7s8 3 8 7"/></svg></span>
+          <h3>Chosen by someone who knows you</h3>
+          <p>Your OT picks each item for you, checks it's safe in your home, and shows you how to use it.</p>
         </li>
         <li>
           <span class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span>
           <h3>Clean and checked</h3>
-          <p data-ph="VERIFY">Every item is inspected and deep-cleaned before it comes to you. Anything that goes in your mouth is always brand new.</p>
+          <p data-ph="VERIFY">Every item is inspected and deep-cleaned before it comes to you. Anything you keep is new, and anything that goes in your mouth is always new.</p>
         </li>
       </ul>
     </div>
@@ -137,25 +150,29 @@
     <div class="wrap">
       <div class="c-head"><h2 id="faq-title">Common questions</h2></div>
       <div class="c-faq">
-        <details><summary>Do I need a doctor's note or prescription?</summary><div class="a"><p>No. Anyone can order a trial kit.</p></div></details>
-        <details><summary>Can I order for my mother or father?</summary><div class="a"><p>Yes. Many orders come from family members. Just use their address for delivery.</p></div></details>
-        <details><summary>What if it doesn't fit or I don't like it?</summary><div class="a"><p>Send it back. Small items go back in the box with the prepaid label, and you can drop it at any post office. For large items, we come and pick them up. <span data-ph="PLACEHOLDER">Returns cost nothing.</span></p></div></details>
-        <details><summary>Can I keep trying it for more than a month?</summary><div class="a"><p data-ph="PLACEHOLDER">Yes. You'll keep paying the same monthly price until you decide to keep it or send it back.</p></div></details>
-        <details><summary>Will Medicare pay for this?</summary><div class="a"><p data-ph="VERIFY">Usually not for these kinds of items. We'll give you a receipt in case your plan covers some of the cost.</p></div></details>
-        <details><summary>Who can help me choose?</summary><div class="a"><p>Call us at <a data-tel href="#"><span data-cfg="phone"></span></a> and we'll talk it through with you. If you see an occupational therapist, they can order a kit for you too.</p></div></details>
-        <details><summary>Where do you deliver?</summary><div class="a"><p><span data-cfg="serviceArea"></span>, to start.</p></div></details>
+        <details><summary>How do I get a trial kit?</summary><div class="a"><p>Ask your occupational therapist. Kits are ordered by OTs, so every item is chosen and fitted for you by a professional.</p></div></details>
+        <details><summary>I don't have an occupational therapist. How do I get one?</summary><div class="a"><p data-ph="VERIFY">Ask your doctor about a referral to occupational therapy. An OT can visit you at home. Medicare Part B usually helps pay for occupational therapy when your doctor orders it.</p></div></details>
+        <details><summary>Can my family help?</summary><div class="a"><p>Yes. A family member can talk with your OT, and can pay with the same secure link.</p></div></details>
+        <details><summary>What if it doesn't fit or I don't like it?</summary><div class="a"><p>Tell your OT. They can swap it for something else in your plan during the month, or send it back at the end. <span data-ph="PLACEHOLDER">Returns cost nothing.</span></p></div></details>
+        <details><summary>Has the equipment been used before?</summary><div class="a"><p data-ph="VERIFY">Some of it, yes. Every item is inspected and deep-cleaned before it goes out. Anything you decide to keep is new.</p></div></details>
+        <details><summary>Will Medicare pay for the equipment?</summary><div class="a"><p data-ph="VERIFY">Usually not for these kinds of items. We'll give you a receipt in case your plan covers some of the cost.</p></div></details>
+        <details><summary>Who do I ask if I have a question?</summary><div class="a"><p>Your OT. They know you and the equipment, so they're the best person to help.</p></div></details>
+        <details><summary>Where is this available?</summary><div class="a"><p><span data-cfg="serviceArea"></span>, to start.</p></div></details>
       </div>
     </div>
   </section>
 
-  <section class="c-section" aria-labelledby="call-title">
+  <section class="c-section" id="ask" aria-labelledby="ask-title">
     <div class="wrap">
-      <div class="call-band">
+      <div class="ask-band">
         <div>
-          <h2 id="call-title">Prefer to talk to a person?</h2>
-          <p>We're happy to help you choose, or take your order over the phone. <span data-cfg="phoneHours" data-ph="PLACEHOLDER"></span>.</p>
+          <h2 id="ask-title">Ask your occupational therapist</h2>
+          <p>Show them this page at your next visit, or send it to them. They can order a kit for you.</p>
         </div>
-        <a class="phone" data-tel href="#"><span data-cfg="phone" data-ph="PLACEHOLDER"></span></a>
+        <div class="ctas">
+          <a class="btn btn-go btn-lg" data-share-ot href="#">Email this page</a>
+          <button type="button" class="btn btn-line btn-lg" data-print>Print it</button>
+        </div>
       </div>
     </div>
   </section>
@@ -166,16 +183,16 @@
     <div class="grid">
       <div>
         <h2><span data-brand></span></h2>
-        <p>Try home equipment before you buy it. Serving <span data-cfg="serviceArea"></span>.</p>
+        <p>Try home equipment before you buy it, with your occupational therapist. Serving <span data-cfg="serviceArea"></span>.</p>
         <p><a class="ot-link" href="ot.html">Are you an occupational therapist?</a></p>
       </div>
       <div>
         <h2>Pages</h2>
-        <ul><li><a href="shop.html">Equipment</a></li><li><a href="my-kit.html">My kit</a></li><li><a href="#how">How it works</a></li><li><a href="#faq">Common questions</a></li></ul>
+        <ul><li><a href="#how">How it works</a></li><li><a href="equipment.html">Equipment</a></li><li><a href="#cost">Cost</a></li><li><a href="#faq">Common questions</a></li></ul>
       </div>
       <div>
-        <h2>Contact</h2>
-        <ul><li><a data-tel href="#"><span data-cfg="phone"></span></a></li><li><a data-mailto href="#" data-ph="PLACEHOLDER"><span data-cfg="contactEmail"></span></a></li></ul>
+        <h2>Questions?</h2>
+        <p>Ask your occupational therapist. They order the kit and can help with anything about it.</p>
       </div>
     </div>
     <div class="bottom">

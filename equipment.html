@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-page="Equipment"></title>
-  <meta name="description" content="Try helpful home equipment, like a shower chair or lift chair, at home for a month. Keep what helps and send back the rest.">
+  <title data-page="Equipment you can try"></title>
+  <meta name="description" content="Everyday home equipment your occupational therapist can bring you to try for a month.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap" rel="stylesheet">
@@ -34,9 +34,9 @@
     </a>
     <nav class="nav" aria-label="Main">
       <a href="index.html#how" class="nav-text">How it works</a>
-      <a href="shop.html" class="nav-text" aria-current="page">Equipment</a>
-      <a href="my-kit.html" class="kit-link" data-kit-link>My kit <span class="kit-count" data-kit-count>0</span></a>
-      <a class="btn btn-line call-btn" data-tel href="#"><span class="call-word">Call&nbsp;</span><span class="num" data-cfg="phone" data-ph="PLACEHOLDER"></span></a>
+      <a href="equipment.html" class="nav-text" aria-current="page">Equipment</a>
+      <a href="index.html#cost" class="nav-text">Cost</a>
+      <a class="btn btn-go" href="#ask">Ask your OT</a>
     </nav>
   </div>
 </header>
@@ -46,20 +46,28 @@
     <div class="wrap">
       <div class="c-head">
         <h1 id="shop-title">Equipment you can try at home</h1>
-        <p>Prices are per month. If you keep something, what you've paid counts toward buying it.</p>
+        <p>Your OT chooses what's right for you. Each item shows the monthly plan it's in, and the store price if you decide to keep it.</p>
       </div>
       <ul class="rooms" id="rooms" aria-label="Show equipment for"></ul>
       <ul class="cards" id="shop-grid" aria-labelledby="shop-title"></ul>
-      <p class="muted" style="margin-top:40px">Looking for something else? Call us at <a data-tel href="#"><span data-cfg="phone"></span></a>. We carry many more items than these.</p>
+      <p class="muted" style="margin-top:40px">These are just a few examples. Your OT can choose from many more items.</p>
     </div>
   </section>
-</main>
-<div class="kit-bar" id="kit-bar" hidden>
-  <div class="wrap">
-    <span class="what" id="bar-text" aria-live="off"></span>
-    <a class="btn" href="my-kit.html">See my kit</a>
-  </div>
-</div>
+
+  <section class="c-section" id="ask" aria-labelledby="ask-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="ask-band">
+        <div>
+          <h2 id="ask-title">Ask your occupational therapist</h2>
+          <p>Show them this page at your next visit, or send it to them. They can order a kit for you.</p>
+        </div>
+        <div class="ctas">
+          <a class="btn btn-go btn-lg" data-share-ot href="#">Email this page</a>
+          <button type="button" class="btn btn-line btn-lg" data-print>Print it</button>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="c-footer">
@@ -67,16 +75,16 @@
     <div class="grid">
       <div>
         <h2><span data-brand></span></h2>
-        <p>Try home equipment before you buy it. Serving <span data-cfg="serviceArea"></span>.</p>
+        <p>Try home equipment before you buy it, with your occupational therapist. Serving <span data-cfg="serviceArea"></span>.</p>
         <p><a class="ot-link" href="ot.html">Are you an occupational therapist?</a></p>
       </div>
       <div>
         <h2>Pages</h2>
-        <ul><li><a href="shop.html">Equipment</a></li><li><a href="my-kit.html">My kit</a></li><li><a href="index.html#how">How it works</a></li><li><a href="index.html#faq">Common questions</a></li></ul>
+        <ul><li><a href="index.html#how">How it works</a></li><li><a href="equipment.html">Equipment</a></li><li><a href="index.html#cost">Cost</a></li><li><a href="index.html#faq">Common questions</a></li></ul>
       </div>
       <div>
-        <h2>Contact</h2>
-        <ul><li><a data-tel href="#"><span data-cfg="phone"></span></a></li><li><a data-mailto href="#" data-ph="PLACEHOLDER"><span data-cfg="contactEmail"></span></a></li></ul>
+        <h2>Questions?</h2>
+        <p>Ask your occupational therapist. They order the kit and can help with anything about it.</p>
       </div>
     </div>
     <div class="bottom">

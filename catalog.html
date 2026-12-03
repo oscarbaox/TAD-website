@@ -34,8 +34,9 @@
     </form>
     <nav class="nav" aria-label="Main" style="margin-left:auto">
       <a href="ot.html#how" class="nav-text">How it works</a>
+      <a href="orders.html" class="nav-text nav-keep">Orders</a>
       <button type="button" class="btn btn-line kit-link" id="open-kit" data-kit-link>
-        <span data-icon="kit" data-size="20"></span> Kit <span class="kit-count" data-kit-count>0</span> <span class="kit-rent" data-kit-rent hidden></span>
+        <span data-icon="kit" data-size="20"></span> Kit <span class="kit-count" data-kit-count>0</span> <span class="kit-plan" data-kit-plan hidden></span>
       </button>
     </nav>
   </div>
@@ -49,9 +50,15 @@
       <ul class="rail-cats" id="rail-cats"></ul>
 
       <h2>Filters</h2>
+      <fieldset class="filter-group" id="plan-filter">
+        <legend>Patient's plan</legend>
+        <label class="check"><input type="radio" name="plan-filter" value="" checked> Any plan</label>
+        <label class="check"><input type="radio" name="plan-filter" value="low"> <span><span data-tier="low" data-tier-field="name"></span> <span class="muted">· <span data-tier="low"></span>/mo</span></span></label>
+        <label class="check"><input type="radio" name="plan-filter" value="medium"> <span><span data-tier="medium" data-tier-field="name"></span> <span class="muted">· <span data-tier="medium"></span>/mo</span></span></label>
+        <label class="check"><input type="radio" name="plan-filter" value="expensive"> <span><span data-tier="expensive" data-tier-field="name"></span> <span class="muted">· <span data-tier="expensive"></span>/mo</span></span></label>
+      </fieldset>
       <fieldset class="filter-group">
         <legend class="sr-only">Options</legend>
-        <label class="check"><input type="checkbox" id="f-refurb"> Refurbished available</label>
         <label class="check"><input type="checkbox" id="f-noinstall"> No install</label>
         <label class="check"><input type="checkbox" id="f-stock"> In stock only</label>
       </fieldset>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-page="For occupational therapists"></title>
-  <meta name="description" content="Trial kits of low-cost assistive technology for occupational therapists and their patients.">
+  <meta name="description" content="Order trial kits of everyday assistive devices for your patients. One monthly plan, unlimited swaps, and they buy only what works.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap" rel="stylesheet">
@@ -28,8 +28,8 @@
     <nav class="nav" aria-label="Main">
       <a href="#how" class="nav-text">How it works</a>
       <a href="#pricing" class="nav-text">Pricing</a>
-      <a href="#faq" class="nav-text">FAQ</a>
-      <a href="kit.html" class="kit-link" data-kit-link>Kit <span class="kit-count" data-kit-count>0</span> <span class="kit-rent" data-kit-rent hidden></span></a>
+      <a href="orders.html" class="nav-text nav-keep">Orders</a>
+      <a href="kit.html" class="kit-link" data-kit-link>Kit <span class="kit-count" data-kit-count>0</span> <span class="kit-plan" data-kit-plan hidden></span></a>
       <a href="catalog.html" class="btn btn-go"><span class="cta-long">Build a trial kit</span><span class="cta-short">Catalog</span></a>
     </nav>
   </div>
@@ -42,12 +42,12 @@
     <div class="wrap">
       <div>
         <h1 id="hero-title">Let your patients try it before they buy it.</h1>
-        <p class="lede"><span data-brand></span> ships a custom kit of assistive devices to trial with your patients over three sessions. They buy what helps. You send back the rest.</p>
+        <p class="lede">Order a kit of everyday assistive devices for a patient. We deliver it to you, your patient pays one monthly fee for unlimited swaps, and they buy only what works.</p>
         <div class="hero-ctas">
           <a class="btn btn-go btn-lg" href="catalog.html">Build a trial kit</a>
           <a class="btn btn-line btn-lg" href="#how">See how it works</a>
         </div>
-        <p class="hero-note">For occupational therapists working with older adults in <span data-cfg="serviceArea"></span>. Most items under $200.</p>
+        <p class="hero-note">For occupational therapists seeing older adults at home in <span data-cfg="serviceArea"></span>. <span data-ph="PLACEHOLDER">Plans from <span data-tier="low"></span> a month.</span> Items $5 to $120.</p>
       </div>
       <figure class="slip" aria-labelledby="slip-caption" style="margin:0" data-ph="PLACEHOLDER">
         <figcaption id="slip-caption" class="sr-only">An example OT recommendation list for a patient named Suzie.</figcaption>
@@ -74,7 +74,7 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="story-title">Same list, two outcomes</h2>
-        <p data-ph="PLACEHOLDER"><span data-story="patient"></span> has Parkinson's disease. After a good session she leaves with <span data-story="count"></span> recommended items totaling <span data-story="total"></span>. Her family orders a few. Only one really fits into her life, and the rest end up in a closet. Here's the same list with a trial.</p>
+        <p data-ph="PLACEHOLDER"><span data-story="patient"></span> has Parkinson's disease. After a good session she leaves with <span data-story="count"></span> recommended items totaling <span data-story="total"></span>. Her family orders a few. Only one really fits into her life, and the rest end up in a closet. Here's the same list with a trial kit.</p>
       </div>
       <div class="playout-grid" id="playout">
         <div class="po-col without" aria-labelledby="po-without">
@@ -93,7 +93,7 @@
       <div class="po-controls">
         <button class="btn btn-go" type="button" id="po-play">See what a trial changes</button>
         <button class="btn btn-quiet" type="button" id="po-skip">Show the outcome</button>
-        <span class="small muted" data-ph="VERIFY">Mouth-contact items (like the weighted spoon) are trialed with an in-session demo unit and ship new if kept.</span>
+        <span class="small muted" data-ph="VERIFY">Mouth-contact items (like the weighted spoon) are sold new, never rented.</span>
       </div>
     </div>
   </section>
@@ -103,27 +103,30 @@
     <div class="wrap how">
       <div>
         <h2 id="how-title">How it works</h2>
+        <p class="muted" style="margin-top:-4px">Six steps, three roles. We only ever talk to you; your patient deals with you, not us.</p>
         <ol class="steps">
-          <li><div><h3>Assess as usual</h3><p>You and your patient identify the hard parts of their day.</p></div></li>
-          <li><div><h3>Build a kit</h3><p>Pick items from the catalog, up to <span data-cfg="kit.maxItems" data-ph="PLACEHOLDER"></span>. Each item has a monthly rent, and the kit total updates as you add. We ship to your clinic or the patient's home.</p></div></li>
-          <li><div><h3>Trial over about <span data-cfg="kit.sessions"></span> sessions</h3><p>Your patient uses the items at home and with you. Together you decide what helps.</p></div></li>
-          <li><div><h3>Keep what works</h3><p>Your patient buys the items that earned a place in their routine. <span data-ph="PLACEHOLDER">The rent paid is credited toward anything they keep.</span></p></div></li>
-          <li><div><h3>Return the rest</h3><p>Send back what didn't work with the prepaid label. We inspect, clean and restock it for the next patient.</p></div></li>
+          <li><div><span class="role role-ot">You</span><h3>Assess as usual</h3><p>You and your patient find the hard parts of their day.</p></div></li>
+          <li><div><span class="role role-ot">You</span><h3>Order a kit</h3><p>Pick items in the catalog and order under your own reference code for the patient. The monthly plan is set by the most expensive item, and the kit shows it as you build.</p></div></li>
+          <li><div><span class="role role-us">Us</span><h3>We deliver to you</h3><p data-ph="PLACEHOLDER">The kit arrives at your office in a reusable box. Bring it to the home visit and set it up, as you already do.</p></div></li>
+          <li><div><span class="role role-pt">Patient</span><h3>Your patient pays through a link</h3><p>We email you a secure payment link to pass on. Your patient or their family pays the plan fee there. You never handle money.</p></div></li>
+          <li><div><span class="role role-pt">Patient</span><h3>Try it for the month</h3><p>Over about <span data-cfg="kit.sessions"></span> visits, see what works. Swap or add any item in the patient's tier at no extra cost.</p></div></li>
+          <li><div><span class="role role-ot">You</span><h3>Report keep or return</h3><p>Tell us what your patient keeps on your <a href="orders.html">Orders</a> page. We charge the retail price through the same link. The rest goes back in the prepaid return box.</p></div></li>
         </ol>
       </div>
       <aside class="for-ot" aria-labelledby="forot-title">
         <h3 id="forot-title">What changes for you</h3>
         <ul class="checks">
-          <li>See the item in your patient's hands before anyone spends money.</li>
-          <li>Your patient's opinion decides what stays. Client-centered selection is built in.</li>
-          <li>One kit order replaces a list of links. Stop being the shopping advisor.</li>
-          <li>Watch real use across several sessions and adjust.</li>
-          <li>Every item's specs on one line: dimensions, weight capacity, grip diameter.</li>
+          <li>See the item in your patient's hands before anyone buys it.</li>
+          <li>No samples to store. Each patient gets their own kit.</li>
+          <li>One ordering page replaces a list of links. Stop being the shopping advisor.</li>
+          <li>Order history for each patient, under your own reference code.</li>
+          <li><span>A named contact person at <span data-brand></span> who knows the items.</span></li>
+          <li>You never handle money, and we never contact your patient.</li>
         </ul>
         <div class="also">
-          <p><strong>For patients:</strong> try before buying, nothing to order online, and only pay for what works.</p>
-          <p><strong>For caregivers:</strong> no researching, no wasted purchases, no closet full of unused gear.</p>
-          <p>Returned items are cleaned and reused instead of abandoned, so each device helps more people for longer.</p>
+          <p><strong>For patients:</strong> a monthly fee instead of a full purchase, items chosen and fitted by their OT, and nothing to order online.</p>
+          <p><strong>For caregivers:</strong> no researching, fewer wasted purchases, and a professional checking that each item is safe.</p>
+          <p>Returned items are cleaned and reused about ten times, instead of being bought and abandoned.</p>
         </div>
       </aside>
     </div>
@@ -157,7 +160,7 @@
   </section>
 
   <!-- 5. What we heard -->
-  <section class="section" aria-labelledby="heard-title">
+  <!-- <section class="section" aria-labelledby="heard-title">
     <div class="wrap">
       <div class="section-head">
         <h2 id="heard-title">What we heard from OTs</h2>
@@ -172,14 +175,14 @@
         <p>From caregivers: “I want to give them the best products, but I don't always have the time or money.” “I hate buying stuff they never use.”</p>
       </div>
     </div>
-  </section>
+  </section> -->
 
   <!-- 6. Catalog -->
   <section class="section section-alt" id="catalog" aria-labelledby="catalog-title">
     <div class="wrap">
       <div class="section-head">
         <h2 id="catalog-title">What's in the catalog</h2>
-        <p>Everyday, low-cost devices, organized by daily activity. Nothing that needs drilling: clamp-on, tension-mounted or freestanding only.</p>
+        <p>Everyday devices from $5 to $120, organized by daily activity. Nothing that needs drilling: clamp-on or freestanding only.</p>
       </div>
       <ul class="cat-index" id="cat-index"></ul>
       <p style="margin-top:28px"><a class="btn btn-go" href="catalog.html">Browse the full catalog</a></p>
@@ -191,28 +194,31 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="pricing-title">Pricing</h2>
+        <p>Your patient pays one monthly fee for unlimited rentals in their tier, and buys only what they keep, at normal retail prices.</p>
       </div>
+      <ul class="tier-cards" id="tier-cards" data-ph="PLACEHOLDER"></ul>
       <div class="price-block" data-ph="PLACEHOLDER">
-        <div>
-          <div class="price-big">~<span data-cfg="kit.typicalRent" data-fmt="money"></span> <small>per kit, per month</small></div>
-          <p class="price-how">A kit costs the sum of its items. Each item has its own monthly rent, from <strong id="rent-min"></strong> to <strong id="rent-max"></strong>, shown in the catalog and totaled in your kit as you build it.</p>
-        </div>
         <div>
           <table class="rent-example" aria-labelledby="rent-ex-cap">
             <caption id="rent-ex-cap"><span data-story="patient"></span>'s kit</caption>
             <tbody id="rent-rows"></tbody>
-            <tfoot><tr><th scope="row">Kit price, per month</th><td id="rent-total"></td></tr></tfoot>
+            <tfoot><tr><th scope="row" id="rent-plan"></th><td id="rent-total"></td></tr></tfoot>
           </table>
+          <p class="small muted" id="rent-buy"></p>
+        </div>
+        <div>
           <ul class="price-terms">
-            <li>Up to <strong data-cfg="kit.maxItems"></strong> items in each kit</li>
-            <li>Extend month by month at the same rent</li>
-            <li>Rent paid is credited toward anything your patient keeps</li>
-            <li>Prepaid return label included</li>
+            <li>Unlimited rentals and swaps in the tier, all month</li>
+            <li>Up to <strong data-cfg="kit.maxItems"></strong> items out at once</li>
+            <li>Items kept are charged at retail. The fee covers delivery, cleaning and wear; it isn't credited toward items kept.</li>
+            <li>Mouth-contact items are sold new, never rented</li>
+            <li>Paid by the patient or family through a link you pass on</li>
+            <li>Prepaid return box included</li>
           </ul>
         </div>
         <a class="btn btn-go btn-lg" href="catalog.html">Build a trial kit</a>
       </div>
-      <p class="small muted" style="margin-top:16px">Who pays for the kit is still being worked out with pilot clinics. <a href="#faq-who-pays">See the FAQ</a>.</p>
+      <p class="small muted" style="margin-top:16px" data-ph="PLACEHOLDER">These fees are a starting point for the pilot, not final prices. Agency-paid plans may come later. <a href="#faq-who-pays">See the FAQ</a>.</p>
     </div>
   </section>
 
@@ -227,9 +233,9 @@
         <tbody id="clean-rows"></tbody>
       </table>
       <div class="returns">
-        <div><h3>Prepaid returns</h3><p>Each kit ships with a prepaid label. Pack up what your patient isn't keeping and drop it off.</p></div>
-        <div><h3>Inspected before reuse</h3><p>Returns are checked for wear and function, cleaned to their class, and sealed before going back on the shelf.</p></div>
-        <div><h3>Refurbished, discounted</h3><p>Items that pass inspection are offered to future patients as refurbished trial units at a lower purchase price.</p></div>
+        <div><h3>Prepaid returns</h3><p>Each kit comes in a reusable box with a prepaid label. Pack up what your patient isn't keeping and send it back.</p></div>
+        <div data-ph="VERIFY"><h3>Inspected before reuse</h3><p>Every rental item, returned or bought pre-owned, is checked against the label, recall lists, frame, joints, feet and adjustments, load-tested, then cleaned and disinfected to its class.</p></div>
+        <div><h3>Tagged and logged</h3><p>Each item has an ID with its source, model and inspection date, so we can trace it if a recall comes out. You make the final fit check at set-up.</p></div>
       </div>
     </div>
   </section>
@@ -239,16 +245,19 @@
     <div class="wrap">
       <div class="section-head"><h2 id="faq-title">Questions</h2></div>
       <div class="faq">
-        <details id="faq-who-pays" data-ph="PLACEHOLDER"><summary>Who pays for the trial?</summary><div class="a"><p>We're testing three options with pilot clinics: the patient pays the kit rent, the clinic pays, or the clinic subscribes for a set number of kits each month. Tell us what would work for your setting.</p></div></details>
-        <details><summary>How long is a trial?</summary><div class="a"><p>About <span data-cfg="kit.sessions"></span> sessions. <span data-ph="PLACEHOLDER">Kits are out for a month and can be extended month by month.</span></p></div></details>
-        <details><summary>What does “refurbished” mean?</summary><div class="a"><p>A returned trial item that passed inspection and cleaning. Same specs as new, with a discounted purchase price.</p></div></details>
-        <details data-ph="VERIFY"><summary>How do you clean returned items?</summary><div class="a"><p>By cleaning class. Class A items (hard surfaces, no skin or mouth contact) get standard cleaning. Class B items (skin contact, bathing, toileting) get high-level disinfection. Class C items (anything that touches the mouth, or can't be credibly sanitized) are new only: you trial a demo unit in session, and your patient gets a new one if they keep it.</p></div></details>
-        <details data-ph="PLACEHOLDER"><summary>What if something comes back damaged or doesn't come back?</summary><div class="a"><p>Policy to be decided. Normal wear from a trial is expected and costs nothing.</p></div></details>
-        <details data-ph="VERIFY"><summary>Why not my state's Assistive Technology Act loan program?</summary><div class="a"><p>Every U.S. state runs one, and many offer free short-term loans. They're great, and we'd point you to them for higher-tech devices. <span data-brand></span> focuses on a curated catalog of everyday, low-cost items, fast shipping to your clinic or the patient's home, and the option to keep what works without a separate purchase.</p></div></details>
-        <details><summary>Can I trial grab bars?</summary><div class="a"><p>Not wall-mounted ones. We don't stock anything that needs permanent installation. Instead there are <a href="catalog.html#tub-safety">clamp-on tub rails</a> and <a href="catalog.html#mobility-home">tension-mounted floor-to-ceiling poles</a>.</p></div></details>
-        <details><summary>Can my patients order a kit themselves?</summary><div class="a"><p>Yes. Patients and families can order from our <a href="index.html">consumer site</a>, which has a short list of the most common items with plain-language descriptions. Ordering through you gives them the full catalog and your guidance.</p></div></details>
-        <details><summary>Where do you deliver?</summary><div class="a"><p><span data-cfg="serviceArea"></span> to start.</p></div></details>
-        <details><summary>Do you need patient information?</summary><div class="a"><p>No. Use your own reference code when you order. Please don't enter patient names or health details.</p></div></details>
+        <details id="faq-who-pays"><summary>Who pays for the kit?</summary><div class="a"><p>Your patient or their family, through a secure payment link we send you to pass on. They pay the monthly plan fee, and later the retail price of anything they keep. You never handle money. <span data-ph="PLACEHOLDER">Plans prepaid by home-health agencies may come later.</span></p></div></details>
+        <details><summary>How do the plans work?</summary><div class="a"><p>Every item belongs to a tier based on its retail price: <span data-tier="low" data-tier-field="name"></span> (under $20), <span data-tier="medium" data-tier-field="name"></span> (up to $50) and <span data-tier="expensive" data-tier-field="name"></span> (up to $120). The kit's plan is the tier of its most expensive rental item. In that plan, your patient can rent, swap or add any item in the tier or below for the month at no extra cost. You can also pick a higher plan up front to leave room for swaps.</p></div></details>
+        <details><summary>How long is a trial?</summary><div class="a"><p>About <span data-cfg="kit.sessions"></span> visits over a month. <span data-ph="PLACEHOLDER">Plans run month to month; most patients need one month.</span></p></div></details>
+        <details data-ph="PLACEHOLDER"><summary>Where do you deliver the kit?</summary><div class="a"><p>To your office or clinic, so you can bring it to the home visit and set it up. Delivering in batches to your office keeps costs down. We're testing delivery to the patient's home too; it may cost extra.</p></div></details>
+        <details data-ph="VERIFY"><summary>Are rental items new?</summary><div class="a"><p>Not always. Rental items may be pre-owned, and every one passes the same inspection and cleaning before it goes out. Items your patient keeps are new. Anything that touches the mouth is always sold new, never rented.</p></div></details>
+        <details data-ph="VERIFY"><summary>How do you clean returned items?</summary><div class="a"><p>By cleaning class. Class A items (hard surfaces, no skin or mouth contact) get standard cleaning. Class B items (skin contact, bathing, toileting) get high-level disinfection. Class C items (anything that touches the mouth, or can't be credibly sanitized) are sold new only and never rented.</p></div></details>
+        <details data-ph="PLACEHOLDER"><summary>What if something comes back damaged or doesn't come back?</summary><div class="a"><p>Policy to be decided. Normal wear from a trial is expected and costs nothing. You note the condition when you report keep or return.</p></div></details>
+        <details data-ph="PLACEHOLDER"><summary>Do I get anything for ordering?</summary><div class="a"><p>No commissions or referral fees. Our aim is to save you time: no samples to store, one ordering page, and patients who follow through.</p></div></details>
+        <details data-ph="VERIFY"><summary>Why not MassMATCH?</summary><div class="a"><p>MassMATCH, the state assistive technology program, offers free loans of up to five devices for up to 30 days, and it's a great option, especially for higher-tech devices. <span data-brand></span> focuses on everyday, low-cost items with fast delivery, unlimited swaps during the month, and the option to keep what works without a separate purchase.</p></div></details>
+        <details><summary>Can I trial grab bars?</summary><div class="a"><p>Not wall-mounted ones. We don't stock anything that needs permanent installation. Instead there are <a href="catalog.html#tub-safety">clamp-on tub rails</a> and freestanding <a href="catalog.html#toilet-aids">toilet safety frames</a>.</p></div></details>
+        <details><summary>Can my patients order a kit themselves?</summary><div class="a"><p>No. Kits are ordered only by OTs, so every item is chosen and fitted by a professional, and questions come to us from one informed contact. You can send patients and families to our <a href="index.html">page for patients</a>, which explains the service in plain language.</p></div></details>
+        <details><summary>Do you need patient information?</summary><div class="a"><p>No. Use your own reference code when you order; it labels the payment link and the patient's order history. Please don't enter patient names or health details.</p></div></details>
+        <details><summary>Where are you available?</summary><div class="a"><p><span data-cfg="serviceArea"></span> to start.</p></div></details>
       </div>
     </div>
   </section>
@@ -269,7 +278,7 @@
           <div class="two">
             <div class="form-row"><label for="ea-clinic">Clinic or agency</label><input id="ea-clinic" name="clinic" type="text" autocomplete="organization"></div>
             <div class="form-row"><label for="ea-setting">Setting</label>
-              <select id="ea-setting" name="setting"><option>Outpatient</option><option>Home health</option><option>Skilled nursing</option><option>Other</option></select></div>
+              <select id="ea-setting" name="setting"><option>Home health</option><option>Outpatient</option><option>Other</option></select></div>
           </div>
           <button class="btn btn-go" type="submit">Request early access</button>
           <p class="form-ok" id="early-ok" hidden role="status"></p>
@@ -284,8 +293,8 @@
       <div>
         <h3>About</h3>
         <p class="muted" data-ph="PLACEHOLDER"><span data-brand></span> is a small team working with occupational therapists to make assistive technology easier to get right the first time. Team bios coming soon.</p>
-        <p><a href="catalog.html">Catalog</a> · <a href="#faq">FAQ</a> · <a href="kit.html">Your kit</a></p>
-        <p><a href="index.html">Shopping for yourself or a family member?</a></p>
+        <p><a href="catalog.html">Catalog</a> · <a href="#faq">FAQ</a> · <a href="kit.html">Your kit</a> · <a href="orders.html">Orders</a></p>
+        <p><a href="index.html">Information for patients and families</a></p>
       </div>
     </div>
     <div class="foot-bottom">

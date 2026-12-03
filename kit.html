@@ -13,6 +13,7 @@
   <script src="assets/icons.js"></script>
   <script src="assets/app.js"></script>
   <script src="assets/kit-ui.js"></script>
+  <script src="assets/orders-store.js"></script>
   <script src="assets/kit.js" defer></script>
 </head>
 <body>
@@ -27,8 +28,8 @@
     </a>
     <nav class="nav" aria-label="Main">
       <a href="ot.html#how" class="nav-text">How it works</a>
-      <a href="ot.html#faq" class="nav-text">FAQ</a>
-      <a href="kit.html" class="kit-link" data-kit-link aria-current="page">Kit <span class="kit-count" data-kit-count>0</span> <span class="kit-rent" data-kit-rent hidden></span></a>
+      <a href="orders.html" class="nav-text nav-keep">Orders</a>
+      <a href="kit.html" class="kit-link" data-kit-link aria-current="page">Kit <span class="kit-count" data-kit-count>0</span> <span class="kit-plan" data-kit-plan hidden></span></a>
       <a href="catalog.html" class="btn btn-line">Catalog</a>
     </nav>
   </div>
@@ -39,15 +40,16 @@
     <div class="kit-page">
       <section aria-labelledby="kit-title">
         <h1 id="kit-title" style="font-size:2rem">Your trial kit</h1>
-        <p class="muted">Review the items, then tell us where to send them. <a href="catalog.html">Add more from the catalog</a>.</p>
+        <p class="muted">Review the items and the plan, then tell us where to deliver. <a href="catalog.html">Add more from the catalog</a>.</p>
         <div class="panel">
           <div id="kit-list"></div>
+          <div id="kit-plan"></div>
           <div id="kit-totals" style="margin-top:16px"></div>
         </div>
       </section>
 
       <section aria-labelledby="form-title">
-        <h2 id="form-title" style="font-size:1.5rem; margin-top:.4em">Request this kit</h2>
+        <h2 id="form-title" style="font-size:1.5rem; margin-top:.4em">Order this kit</h2>
         <p class="small muted">Demo checkout. Nothing is charged or sent.</p>
         <form id="kit-form" novalidate>
           <div class="two">
@@ -56,36 +58,43 @@
           </div>
           <div class="form-row"><label for="f-clinic">Clinic or agency</label><input id="f-clinic" name="clinic" type="text" autocomplete="organization" required><span class="err" id="f-clinic-err" hidden>Enter your clinic or agency.</span></div>
 
-          <fieldset class="plain">
-            <legend>Ship to</legend>
-            <div class="radio-row">
-              <label class="radio"><input type="radio" name="shipTo" value="clinic" checked> Clinic</label>
-              <label class="radio"><input type="radio" name="shipTo" value="home"> Patient's home</label>
-            </div>
-          </fieldset>
-          <div class="form-row">
-            <label for="f-address">Shipping address</label>
-            <textarea id="f-address" name="address" rows="3" autocomplete="street-address" required aria-describedby="f-address-hint"></textarea>
-            <span class="hint" id="f-address-hint">Delivery within <span data-cfg="serviceArea"></span>. For a home delivery, just the address; no name needed.</span>
-            <span class="err" id="f-address-err" hidden>Enter a shipping address.</span>
-          </div>
-          <div class="form-row" style="max-width:260px">
-            <label for="f-date">Arrive by</label>
-            <input id="f-date" name="date" type="date" required>
-            <span class="err" id="f-date-err" hidden>Choose a date at least 2 days from today.</span>
-          </div>
-
           <div class="form-row" style="max-width:320px">
-            <label for="f-ref">Patient reference code <span class="muted" style="font-weight:400">(optional)</span></label>
-            <input id="f-ref" name="ref" type="text" autocomplete="off" spellcheck="false" maxlength="24" aria-describedby="f-ref-note" placeholder="e.g. PT-0412">
+            <label for="f-ref">Patient reference code</label>
+            <input id="f-ref" name="ref" type="text" autocomplete="off" spellcheck="false" maxlength="24" required aria-describedby="f-ref-hint f-ref-note" placeholder="e.g. PT-0412">
+            <span class="hint" id="f-ref-hint">Your own code. It labels the payment link and your order history for this patient.</span>
             <span class="hint" id="f-ref-warn" hidden style="color:var(--refurb-text); font-weight:600">That looks like it could be a name. Please use a code instead.</span>
+            <span class="err" id="f-ref-err" hidden>Enter a reference code.</span>
           </div>
           <div class="privacy" id="f-ref-note">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
             <span>Use your own reference code. Don't enter patient names or health details. We don't need them.</span>
           </div>
 
-          <button class="btn btn-go btn-lg" type="submit" id="submit">Request kit</button>
+          <fieldset class="plain" data-ph="PLACEHOLDER">
+            <legend>Deliver to</legend>
+            <div class="radio-row">
+              <label class="radio"><input type="radio" name="shipTo" value="ot" checked> My office or clinic</label>
+              <label class="radio"><input type="radio" name="shipTo" value="home"> Patient's home</label>
+            </div>
+          </fieldset>
+          <div class="form-row">
+            <label for="f-address">Delivery address</label>
+            <textarea id="f-address" name="address" rows="3" autocomplete="street-address" required aria-describedby="f-address-hint"></textarea>
+            <span class="hint" id="f-address-hint"></span>
+            <span class="err" id="f-address-err" hidden>Enter a delivery address.</span>
+          </div>
+          <div class="form-row" style="max-width:260px">
+            <label for="f-date">Needed by</label>
+            <input id="f-date" name="date" type="date" required>
+            <span class="err" id="f-date-err" hidden>Choose a date at least <span data-cfg="kit.leadDays"></span> days from today.</span>
+          </div>
+
+          <div class="pay-note">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>
+            <p id="pay-text"></p>
+          </div>
+
+          <button class="btn btn-go btn-lg" type="submit" id="submit">Order kit</button>
           <p class="err" id="empty-err" hidden>Add at least one item to your kit first.</p>
         </form>
       </section>
@@ -94,12 +103,14 @@
 
   <section class="confirm" id="confirm" hidden tabindex="-1" aria-labelledby="confirm-title">
     <div class="check-big"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
-    <h1 id="confirm-title" style="font-size:2.25rem">Kit requested</h1>
+    <h1 id="confirm-title" style="font-size:2.25rem">Kit ordered</h1>
     <p id="confirm-lede"></p>
     <table class="summary"><tbody id="confirm-rows"></tbody></table>
+    <h2 style="font-size:1.25rem">What happens next</h2>
+    <ol class="next-steps" id="next-steps"></ol>
     <div class="hero-ctas" style="margin-top:0">
-      <a class="btn btn-go" href="catalog.html" id="new-kit">Start a new kit</a>
-      <a class="btn btn-line" href="ot.html">Back to home</a>
+      <a class="btn btn-go" href="orders.html">Go to your orders</a>
+      <a class="btn btn-line" href="catalog.html">Start another kit</a>
     </div>
   </section>
 </main>

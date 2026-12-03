@@ -7,17 +7,6 @@
   const floor = `<path d="M24 158h192" stroke="${INK}" stroke-opacity=".25" stroke-width="2"/>`;
 
   const P = {
-    liftchair: `${floor}
-      <rect x="62" y="142" width="120" height="14" rx="4" fill="${INK}"/>
-      <path d="M100 142l12-14M150 142l-6-12" stroke="${INK}" stroke-width="4"/>
-      <g transform="rotate(10 176 132)">
-        <rect x="58" y="34" width="46" height="98" rx="18" fill="${SAND}"/>
-        <rect x="70" y="100" width="108" height="32" rx="12" fill="${SAND}"/>
-        <rect x="92" y="82" width="92" height="26" rx="13" fill="#D9C19A"/>
-        <path d="M70 60h26" stroke="${INK}" stroke-opacity=".35"/>
-      </g>
-      <path d="M206 118V66" stroke="${GO}" stroke-width="5"/><path d="M194 78l12-14 12 14" stroke="${GO}" stroke-width="5" fill="none"/>`,
-
     couchhandle: `${floor}
       <rect x="22" y="58" width="146" height="54" rx="16" fill="${SAND}"/>
       <rect x="28" y="104" width="140" height="30" rx="10" fill="#D9C19A"/>
@@ -71,15 +60,6 @@
       <path d="M60 64C46 44 40 30 34 22M180 64c14-20 20-34 26-42" stroke="${INK}" stroke-width="4" fill="none"/>
       <circle cx="30" cy="18" r="10" fill="none" stroke="${GO}" stroke-width="5"/><circle cx="210" cy="18" r="10" fill="none" stroke="${GO}" stroke-width="5"/>`,
 
-    walker: `${floor}
-      <path d="M78 140 140 50M170 140l-8-90" stroke="${GO}" stroke-width="7" fill="none"/>
-      <path d="M130 48h46" stroke="${INK}" stroke-width="12"/>
-      <path d="M176 54c8 8 8 20-2 26" stroke="${INK}" stroke-width="3" fill="none"/>
-      <rect x="96" y="92" width="74" height="12" rx="5" fill="${SAND}"/>
-      <path d="M104 106h56l-6 22h-44Z" fill="${SOFT}"/>
-      <circle cx="74" cy="142" r="14" fill="${WHITE}"/><circle cx="74" cy="142" r="4" fill="${INK}"/>
-      <circle cx="172" cy="142" r="14" fill="${WHITE}"/><circle cx="172" cy="142" r="4" fill="${INK}"/>`,
-
     grabber: `${floor}
       <rect x="182" y="30" width="18" height="22" rx="3" transform="rotate(35 191 41)" fill="${SAND}"/>
       <path d="M78 124 174 52" stroke="${INK}" stroke-width="7"/>
@@ -87,6 +67,28 @@
       <path d="M90 128c8 4 10 13 5 20" stroke="${INK}" stroke-width="4" fill="none"/>
       <path d="M174 52l2-24M174 52l26 2" stroke="${INK}" stroke-width="5"/>
       <circle cx="176" cy="26" r="6" fill="${GO}"/><circle cx="202" cy="54" r="6" fill="${GO}"/>`,
+
+    transferbench: `${floor}
+      <path d="M156 98v44M198 98v40" stroke="${INK}" stroke-width="5"/>
+      <path d="M118 96h102v30c0 18-12 30-30 30h-42c-18 0-30-12-30-30Z" fill="${WHITE}"/>
+      <path d="M132 112c12 5 24-5 36 0s24 5 36 0" stroke="${WATER}" stroke-width="4" fill="none"/>
+      <path d="M160 84V50M200 84V50" stroke="${INK}" stroke-width="5"/>
+      <rect x="150" y="38" width="62" height="16" rx="7" fill="${SOFT}"/>
+      <rect x="26" y="80" width="190" height="16" rx="7" fill="${SOFT}"/>
+      <circle cx="70" cy="88" r="2.5" fill="${INK}"/><circle cx="96" cy="88" r="2.5" fill="${INK}"/><circle cx="122" cy="88" r="2.5" fill="${INK}"/>
+      <path d="M44 96v58M96 96v58" stroke="${INK}" stroke-width="5"/>
+      <path d="M38 156h12M90 156h12" stroke="${GO}" stroke-width="6"/>
+      <path d="M66 64h46M100 54l12 10-12 10" stroke="${GO}" stroke-width="5" fill="none"/>`,
+
+    jaropener: `${floor}
+      <rect x="132" y="72" width="70" height="84" rx="12" fill="${WHITE}"/>
+      <rect x="140" y="96" width="54" height="52" rx="7" fill="${SAND}"/>
+      <rect x="126" y="56" width="82" height="20" rx="6" fill="${GO}"/>
+      <g transform="rotate(-28 78 112)">
+        <rect x="18" y="98" width="128" height="28" rx="14" fill="${SOFT}"/>
+        <circle cx="50" cy="112" r="7" fill="${WHITE}"/><circle cx="80" cy="112" r="9" fill="${WHITE}"/><circle cx="114" cy="112" r="11" fill="${WHITE}"/>
+      </g>
+      <path d="M214 50c6 6 6 16 0 22" stroke="${GO}" stroke-width="4" fill="none"/>`,
 
     pillbox: `${floor}
       <rect x="22" y="92" width="196" height="54" rx="10" fill="${WHITE}"/>
